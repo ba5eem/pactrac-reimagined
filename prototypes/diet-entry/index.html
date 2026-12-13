@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PacTrac diet entry: prototype variants</title>
+<style>
+:root{
+  --bg:#F6F7F4; --surface:#FFFFFF; --ink:#16201C; --ink-2:#3B4742; --muted:#5E6B65;
+  --line:#DDE2DC; --line-2:#EEF1ED; --accent:#0F766E; --accent-ink:#0B5C56; --accent-soft:#E6F2F0;
+  --warn:#9A3412; --warn-soft:#FFF1E8;
+  --ease-out:cubic-bezier(0.23,1,0.32,1); --ease-drawer:cubic-bezier(0.32,0.72,0,1);
+  --font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+#stage{padding-top:64px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+input,select{font:inherit;font-size:16px;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:600;background:var(--accent);color:#fff;transition:transform 160ms var(--ease-out),background-color 150ms ease-out}
+.btn:active{transform:scale(0.97)}
+.btn-ghost{background:transparent;color:var(--ink-2);border:1px solid var(--line)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--accent-ink)}.btn-ghost:hover{background:var(--surface)}}
+.field{width:100%;border:1px solid #C9D0C8;border-radius:10px;padding:11px 12px;background:var(--surface);outline:none;transition:border-color 150ms ease-out,box-shadow 150ms ease-out}
+.field:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hint{font-size:13px;color:var(--muted)}
+.err{font-size:13px;color:var(--warn);background:var(--warn-soft);border-radius:8px;padding:8px 10px}
+.tag{font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--accent-ink);background:var(--accent-soft);border-radius:6px;padding:2px 6px;white-space:nowrap}
+.enter{animation:enter 220ms var(--ease-out) both}
+@keyframes enter{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.enter{animation:fade 150ms ease-out both}@keyframes fade{from{opacity:0}}}
+
+/* ---------- 1 Ledger ---------- */
+.l-wrap{max-width:1280px;margin:0 auto;padding:20px 24px 96px;display:grid;grid-template-columns:200px minmax(0,1fr) 360px;gap:20px;align-items:start}
+.l-head{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+.l-head h1{margin:0;font-size:22px;letter-spacing:-.01em}
+.l-meals{display:flex;flex-direction:column;gap:4px;position:sticky;top:20px}
+.l-meal{display:flex;justify-content:space-between;align-items:center;border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:10px;color:var(--ink-2)}
+.l-meal[aria-pressed=true]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.l-meal small{color:var(--muted);font-weight:400}
+.l-panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.l-search{padding:14px;border-bottom:1px solid var(--line-2);display:flex;flex-direction:column;gap:8px}
+.l-row{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;text-align:left;padding:11px 14px;border-bottom:1px solid var(--line-2)}
+.l-row:last-child{border-bottom:0}
+@media (hover:hover) and (pointer:fine){.l-row:hover{background:#FAFBF9}}
+.l-row .name{flex:1;min-width:0;overflow-wrap:anywhere}
+.l-expand{padding:12px 14px 14px;background:#FAFBF9;border-bottom:1px solid var(--line-2);display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.l-day{position:sticky;top:20px}
+.l-day h2{margin:0;font-size:15px}
+.l-group{padding:10px 14px;border-bottom:1px solid var(--line-2)}
+.l-item{display:flex;gap:8px;align-items:baseline;font-size:14px;padding:4px 0}
+.l-item .name{flex:1;min-width:0;overflow-wrap:anywhere}
+.l-x{border:0;background:transparent;color:var(--muted);padding:2px 6px;border-radius:6px}
+@media (max-width:900px){
+  .l-wrap{grid-template-columns:minmax(0,1fr);padding:14px 14px 96px}
+  .l-meals{flex-direction:row;overflow-x:auto;position:static;scroll-snap-type:x mandatory}
+  .l-meal{flex:0 0 auto;scroll-snap-align:start}
+  .l-day{position:static}
+}
+
+/* ---------- 2 Timeline ---------- */
+.t-wrap{max-width:760px;margin:0 auto;padding:28px 20px 120px}
+.t-total{display:flex;align-items:baseline;gap:10px;margin:6px 0 24px}
+.t-total b{font-size:40px;letter-spacing:-.02em}
+.t-meal{position:relative;padding:0 0 22px 28px}
+.t-meal::before{content:"";position:absolute;left:7px;top:22px;bottom:0;width:2px;background:var(--line)}
+.t-meal:last-child::before{display:none}
+.t-dot{position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;border:2px solid var(--accent);background:var(--bg)}
+.t-meal.filled .t-dot{background:var(--accent)}
+.t-mhead{display:flex;align-items:baseline;gap:10px}
+.t-mhead h2{margin:0;font-size:17px}
+.t-card{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.t-entry{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line-2)}
+.t-entry:last-child{border-bottom:0}
+.t-entry .name{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px}
+.t-add{margin-top:10px;border:1px dashed #C9D0C8;background:transparent;border-radius:12px;padding:10px 14px;width:100%;text-align:left;color:var(--accent);font-weight:600;transition:transform 160ms var(--ease-out)}
+.t-add:active{transform:scale(0.99)}
+.t-scrim{position:fixed;inset:0;background:rgba(22,32,28,.28);animation:scrim 200ms ease-out both}
+@keyframes scrim{from{opacity:0}}
+.t-sheet{position:fixed;left:50%;top:12vh;width:min(620px,calc(100vw - 32px));max-height:76vh;transform:translateX(-50%);transform-origin:top center;background:var(--surface);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.04);display:flex;flex-direction:column;overflow:hidden;animation:pop 180ms var(--ease-out) both}
+@keyframes pop{from{opacity:0;transform:translateX(-50%) scale(0.97)}}
+.t-sheet header{padding:14px 16px;border-bottom:1px solid var(--line-2);display:flex;flex-direction:column;gap:8px}
+.t-list{overflow:auto;overscroll-behavior:contain}
+.t-res{display:flex;gap:10px;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:12px 16px;border-bottom:1px solid var(--line-2)}
+.t-res[data-hl=true]{background:var(--accent-soft)}
+.t-res .name{flex:1;min-width:0;overflow-wrap:anywhere}
+.t-portions{display:flex;flex-direction:column;gap:6px;padding:14px 16px}
+.t-portion{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 14px;text-align:left}
+.t-portion[aria-checked=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:var(--accent-soft)}
+.t-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 16px;border-top:1px solid var(--line-2);margin-top:auto;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stepper button{border:0;background:var(--surface);width:44px;height:44px;font-size:20px}
+.stepper input{width:64px;height:44px;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);text-align:center;outline:none}
+@media (max-width:640px){
+  .t-sheet{left:0;right:0;top:auto;bottom:0;width:auto;max-height:88dvh;transform:none;border-radius:16px 16px 0 0;animation:sheet 320ms var(--ease-drawer) both}
+  @keyframes sheet{from{transform:translateY(100%)}}
+}
+@media (prefers-reduced-motion:reduce){.t-sheet{animation:scrim 150ms ease-out both}}
+
+/* ---------- 3 Guided ---------- */
+.g-wrap{max-width:640px;margin:0 auto;padding:24px 20px 140px}
+.g-steps{display:flex;gap:6px;margin-bottom:28px}
+.g-step{flex:1;height:4px;border-radius:999px;background:var(--line)}
+.g-step.done{background:var(--accent)}
+.g-step.now{background:linear-gradient(90deg,var(--accent) 50%,var(--line) 50%)}
+.g-q{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.g-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.g-chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 12px;font-size:14px;max-width:100%}
+.g-chip span{overflow-wrap:anywhere}
+.g-chip button{border:0;background:var(--bg);border-radius:999px;width:24px;height:24px;line-height:1;color:var(--muted)}
+.g-big{font-size:18px;padding:15px 16px;border-radius:14px}
+.g-res{display:block;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px 16px;margin-top:8px;text-align:left;font-size:16px;overflow-wrap:anywhere;transition:transform 160ms var(--ease-out),border-color 150ms ease-out}
+.g-res:active{transform:scale(0.99)}
+@media (hover:hover) and (pointer:fine){.g-res:hover{border-color:var(--accent)}}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:16px 0}
+.g-por{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px;text-align:left;min-height:76px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.g-por[aria-checked=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:var(--accent-soft)}
+.g-bar{position:fixed;left:0;right:0;bottom:0;background:rgba(246,247,244,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 20px max(12px,env(safe-area-inset-bottom))}
+.g-bar-in{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.g-link{border:0;background:transparent;color:var(--accent);font-weight:600;padding:8px 0}
+.g-review{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-top:16px}
+.g-review h3{margin:0;padding:12px 16px;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line-2)}
+.g-review .row{display:flex;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line-2);font-size:15px}
+.g-review .row span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+
+/* ---------- Picker (verbatim from PICKER.md) ---------- */
+.proto-picker{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:2147483647;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(10,10,10,0.82);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 0 0 1px rgba(255,255,255,0.08) inset,0 8px 24px rgba(0,0,0,0.24),0 2px 6px rgba(0,0,0,0.12);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px;line-height:1;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+.proto-picker-highlight{position:absolute;top:4px;left:0;height:28px;border-radius:999px;background:rgba(255,255,255,0.12)}
+.proto-picker[data-ready] .proto-picker-highlight{transition:transform 250ms cubic-bezier(0.23,1,0.32,1),width 250ms cubic-bezier(0.23,1,0.32,1)}
+@media (prefers-reduced-motion:reduce){.proto-picker[data-ready] .proto-picker-highlight{transition:none}}
+.proto-picker-item{position:relative;display:flex;align-items:center;height:28px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,0.55);font:inherit;cursor:pointer;transition:color 150ms ease-out,transform 160ms cubic-bezier(0.23,1,0.32,1)}
+@media (hover:hover) and (pointer:fine){.proto-picker-item:hover{color:rgba(255,255,255,0.85)}}
+.proto-picker-item:active{transform:scale(0.97)}
+.proto-picker-item:focus-visible{outline:2px solid rgba(255,255,255,0.4);outline-offset:2px}
+.proto-picker-item[data-active]{color:#fff}
+.proto-picker-divider{width:1px;height:16px;margin:0 4px;background:rgba(255,255,255,0.12)}
+.proto-picker-replay{padding:0 10px;font-size:14px}
+.proto-picker[data-position="top"]{bottom:auto;top:24px}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+
+<nav class="proto-picker" aria-label="Prototype variants" data-position="top">
+  <span class="proto-picker-highlight" aria-hidden="true"></span>
+  <button class="proto-picker-item" data-active aria-current="true">Ledger</button>
+  <button class="proto-picker-item">Timeline</button>
+  <button class="proto-picker-item">Guided</button>
+  <span class="proto-picker-divider" aria-hidden="true"></span>
+  <button class="proto-picker-item proto-picker-replay" aria-label="Replay animation (R)">↻</button>
+</nav>
+
+<script>
+/* ===== Sample data (synthetic; names styled like the UHCC food database) ===== */
+const FOODS = [
+  ['RICE, WHITE, COOKED, SHORT-GRAIN',130,[['1 scoop (1/2 cup)',93],['1 cup',186],['1 musubi portion',110]]],
+  ['RICE, WHITE, ENRICHED, LONG GRAIN, COOKED, NO SALT',130,[['1/2 cup',79],['1 cup',158]]],
+  ['RICE, BROWN, MEDIUM-GRAIN, COOKED',112,[['1/2 cup',98],['1 cup',195]]],
+  ['RICE, FRIED, WITH PORK (CHINESE)',186,[['1 cup',137],['1 plate (2 cups)',274]]],
+  ['MUSUBI, SPAM',260,[['1 piece',140],['2 pieces',280]],'HAWAII'],
+  ['SPAM, PORK WITH HAM, MINCED, CANNED',315,[['1 slice (2 oz)',56],['1 oz',28]]],
+  ['POI',112,[['1/2 cup',120],['1 cup',240]],'HAWAII'],
+  ['LAULAU, PORK AND BUTTERFISH',210,[['1 laulau',230]],'HAWAII'],
+  ['KALUA PIG',240,[['1/2 cup',90],['1 cup',180]],'HAWAII'],
+  ['CHICKEN, THIGH, MEAT ONLY, ROASTED',209,[['1 thigh, bone and skin removed',52],['3 oz',85],['1 cup chopped or diced',140]]],
+  ['CHICKEN ADOBO',190,[['1 cup',220],['1 piece (thigh)',110]],'FILIPINO'],
+  ['KELAGUEN, CHICKEN',150,[['1/2 cup',110]],'GUAMANIAN'],
+  ['RED RICE (HINEKSA AGAGA)',160,[['1/2 cup',95],['1 cup',190]],'GUAMANIAN'],
+  ['KIMCHI, NAPA CABBAGE',15,[['1/4 cup',38],['1/2 cup',75]],'KOREAN'],
+  ['PAK CHOY, COOKED',12,[['1/2 cup',85],['1 cup',170]]],
+  ['BANANA BLOSSOMS, COOKED',51,[['1 medium (12" length x 12" circumference)',200],['1/2 cup',70]]],
+  ['BANANA, RAW',89,[['1 small (6")',101],['1 medium (7")',118],['1 cup sliced',150]]],
+  ['PAPAYA, RAW',43,[['1 cup cubes',140],['1/2 small fruit',157]]],
+  ['MILK, WHOLE, 3.25% FAT',61,[['1 cup',244],['1 fl oz',30.5]]],
+  ['MILK, NONFAT (SKIM)',34,[['1 cup',245],['1 fl oz',30.6]]],
+  ['EGGS, WHOLE, FRIED',196,[['1 large',46],['2 large',92]]],
+  ['EGGS, SCRAMBLED, WITH MILK',149,[['1 large egg',61],['1 cup',220]]],
+  ['BREAD, WHITE, COMMERCIAL',266,[['1 thin slice',22],['1 regular slice',29]]],
+  ['SAIMIN, NOODLE SOUP',70,[['1 bowl (2 cups)',480],['1 cup',240]],'HAWAII'],
+  ['PIZZA, CHEESE, REGULAR CRUST',266,[['1 slice (1/8 of 14")',107]]],
+  ['PIZZA, PEPPERONI, THIN CRUST',300,[['1 slice (1/8 of 14")',95]]],
+  ["MCDONALD'S, BIG MAC",257,[['1 sandwich',219]]],
+  ['COFFEE, BREWED',1,[['1 cup (8 fl oz)',237],['1 mug (12 fl oz)',355]]],
+  ['SODA, COLA',41,[['1 can (12 fl oz)',368]]],
+  ['CHERRY, SWEET, RAW',63,[['1 cup with pits',138],['10 cherries',68]]],
+].map(([name,kcal100,portions,origin],i)=>({id:'F'+(1000+i),name,kcal100,portions,origin}));
+const byId = Object.fromEntries(FOODS.map(f=>[f.id,f]));
+const MEALS = [
+  {key:'breakfast',label:'Breakfast',time:'7:30 am'},
+  {key:'lunch',label:'Lunch',time:'12:15 pm'},
+  {key:'dinner',label:'Dinner',time:'6:30 pm'},
+  {key:'snacks',label:'Snacks & drinks',time:'Any time'},
+];
+const mealOf = k => MEALS.find(m=>m.key===k);
+
+/* Shared day: survives switching variants so you can compare the same data. */
+let entries = [
+  {meal:'breakfast',food:'F1019',p:0,qty:2},
+  {meal:'breakfast',food:'F1020',p:0,qty:1},
+  {meal:'breakfast',food:'F1027',p:0,qty:1},
+  {meal:'lunch',food:'F1004',p:0,qty:1},
+  {meal:'lunch',food:'F1013',p:0,qty:1},
+];
+
+/* ===== Search: the three phases observed on the legacy site ===== */
+const NOISE = new Set(['of','the','and']);
+const norm = s => s.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+function soundex(w){w=w.toUpperCase().replace(/[^A-Z]/g,'');if(!w)return'';const c={B:1,F:1,P:1,V:1,C:2,G:2,J:2,K:2,Q:2,S:2,X:2,Z:2,D:3,T:3,L:4,M:5,N:5,R:6};let o=w[0],last=c[w[0]]||0;for(const ch of w.slice(1)){const d=c[ch]||0;if(d&&d!==last)o+=d;if(ch!=='H'&&ch!=='W')last=d;}return(o+'000').slice(0,4);}
+function search(q){
+  const n = norm(q); if(!n) return {mode:'none',items:[]};
+  const phrase = FOODS.filter(f=>norm(f.name).includes(n));
+  if(phrase.length) return {mode:'exact',items:phrase};
+  const toks = n.split(' ').filter(t=>!NOISE.has(t));
+  const and = FOODS.filter(f=>{const h=norm(f.name);return toks.every(t=>h.includes(t));});
+  if(and.length) return {mode:'words',toks,items:and};
+  const sx = toks.map(soundex);
+  const close = FOODS.filter(f=>norm(f.name).split(' ').some(w=>sx.includes(soundex(w))));
+  return {mode:close.length?'close':'nothing',items:close};
+}
+const sorted = r => [...r.items].sort((a,b)=>a.name.localeCompare(b.name));
+function searchHeader(q,r){
+  if(r.mode==='exact') return `${r.items.length} ${r.items.length===1?'match':'matches'}`;
+  if(r.mode==='words') return `${r.items.length} foods containing ${r.toks.map(t=>'“'+esc(t)+'”').join(' and ')}`;
+  if(r.mode==='close') return `No exact match for “${esc(q)}”. Did you mean one of these?`;
+  if(r.mode==='nothing') return `Nothing found for “${esc(q)}”. Check the spelling, or try a simpler word like “rice”.`;
+  return '';
+}
+
+/* ===== Helpers ===== */
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pretty = s => s.toLowerCase().replace(/(^|[\s(,])([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\bMcdonald'S\b/,"McDonald's");
+const kcal = e => { const f=byId[e.food]; return Math.round(f.kcal100*f.portions[e.p][1]*e.qty/100); };
+const total = () => entries.reduce((s,e)=>s+kcal(e),0);
+const fmtQty = q => (Math.round(q*100)/100).toString();
+const portionText = e => { const f=byId[e.food]; return (e.qty===1?'':fmtQty(e.qty)+' × ')+f.portions[e.p][0]; };
+const origin = f => f.origin?`<span class="tag">${esc(f.origin)}</span>`:'';
+function parseQty(v){ const n=Number(String(v).trim()); return Number.isFinite(n)&&n>0&&n<=99?n:null; }
+function addEntry(meal,food,p,qty){
+  if(entries.some(e=>e.meal===meal&&e.food===food)) return `${pretty(byId[food].name)} is already in ${mealOf(meal).label.toLowerCase()}. Change its amount instead.`;
+  if(p==null) return 'Pick a serving size.';
+  if(qty==null) return 'Enter an amount between 0.1 and 99, like 1 or 1.5.';
+  entries.push({meal,food,p,qty}); return null;
+}
+const removeAt = i => { entries.splice(i,1); };
+
+/* ===== Variant 1: Ledger (dense three-pane workspace) ===== */
+const L = {meal:'breakfast',q:'rice',open:null,p:null,qty:'1',err:null,justAdded:-1};
+function lResults(){
+  const r=search(L.q);
+  if(r.mode==='none') return `<p class="hint" style="padding:14px;margin:0">Type a food. Try “rice white”, “spam”, or a misspelling like “piza”.</p>`;
+  const rows = sorted(r).map(f=>{
+    const open = L.open===f.id;
+    return `<button class="l-row" data-act="l-open" data-id="${f.id}" aria-expanded="${open}"><span class="name">${esc(pretty(f.name))}</span>${origin(f)}</button>`+
+    (open?`<div class="l-expand enter">
+      <label style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Serving size
+        <select class="field" data-act="l-p"><option value="">Choose…</option>${f.portions.map((p,i)=>`<option value="${i}" ${L.p===i?'selected':''}>${esc(p[0])}</option>`).join('')}</select></label>
+      <label style="flex:0 0 96px;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Amount
+        <input class="field num" data-act="l-qty" inputmode="decimal" value="${esc(L.qty)}"></label>
+      <button class="btn" data-act="l-add">Add to ${esc(mealOf(L.meal).label.toLowerCase())}</button>
+      ${L.err?`<div class="err" style="flex-basis:100%">${esc(L.err)}</div>`:''}
+    </div>`:'');
+  }).join('');
+  return `<div class="hint" style="padding:10px 14px;border-bottom:1px solid var(--line-2)">${searchHeader(L.q,r)}</div>${rows}`;
+}
+function ledger(){
+  const groups = MEALS.map(m=>{
+    const list = entries.map((e,i)=>({e,i})).filter(x=>x.e.meal===m.key);
+    return `<div class="l-group"><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:4px"><span>${m.label} · ${m.time}</span><span class="num">${list.reduce((s,x)=>s+kcal(x.e),0)} kcal</span></div>
+    ${list.length?list.map(({e,i})=>`<div class="l-item ${i===L.justAdded?'enter':''}"><span class="name">${esc(pretty(byId[e.food].name))}<br><span class="hint">${esc(portionText(e))}</span></span><span class="num hint">${kcal(e)}</span><button class="l-x" data-act="rm" data-i="${i}" aria-label="Remove ${esc(pretty(byId[e.food].name))}">✕</button></div>`).join(''):`<div class="hint">Nothing yet</div>`}</div>`;
+  }).join('');
+  return `<div class="l-wrap">
+    <div class="l-head"><h1>Food for Friday, Dec 12</h1><span class="hint">Day 3 of 4 · Participant 100234</span></div>
+    <nav class="l-meals" aria-label="Meals">${MEALS.map(m=>{const c=entries.filter(e=>e.meal===m.key).length;return `<button class="l-meal" data-act="l-meal" data-k="${m.key}" aria-pressed="${L.meal===m.key}"><span>${m.label}<br><small>${m.time}</small></span><small class="num">${c||''}</small></button>`}).join('')}</nav>
+    <section class="l-panel" aria-label="Find a food">
+      <div class="l-search"><label for="lq" style="font-size:13px;font-weight:600">Add to ${esc(mealOf(L.meal).label.toLowerCase())}</label>
+        <input id="lq" class="field" data-act="l-q" value="${esc(L.q)}" placeholder="Search 400,000+ foods" autocomplete="off"></div>
+      <div data-slot="l-results">${lResults()}</div>
+    </section>
+    <aside class="l-panel l-day" aria-label="Today so far">
+      <div style="padding:14px;border-bottom:1px solid var(--line-2);display:flex;justify-content:space-between;align-items:baseline"><h2>Today so far</h2><span class="num" style="font-weight:600">${total()} kcal</span></div>
+      ${groups}
+      <div style="padding:14px;display:flex;gap:8px;justify-content:flex-end"><button class="btn">Save &amp; see results</button></div>
+    </aside></div>`;
+}
+
+/* ===== Variant 2: Timeline (day as a timeline + add-food sheet) ===== */
+const T = {open:null,q:'',step:'search',food:null,p:null,qty:1,err:null,hl:0,justAdded:-1};
+function tResults(){
+  const r=search(T.q);
+  if(r.mode==='none') return `<p class="hint" style="padding:16px;margin:0">Recent: ${['F1000','F1018','F1027'].map(id=>`<button class="g-link" data-act="t-pick" data-id="${id}">${esc(pretty(byId[id].name))}</button>`).join(' · ')}</p>`;
+  const list=sorted(r);
+  return `<div class="hint" style="padding:10px 16px">${searchHeader(T.q,r)}</div>`+list.map((f,i)=>`<button class="t-res" data-act="t-pick" data-id="${f.id}" data-hl="${i===T.hl}"><span class="name">${esc(pretty(f.name))}</span>${origin(f)}<span aria-hidden="true" style="color:var(--muted)">›</span></button>`).join('');
+}
+function tSheet(){
+  const m=mealOf(T.open);
+  if(T.step==='search') return `<div class="t-scrim" data-act="t-close"></div><div class="t-sheet" role="dialog" aria-modal="true" aria-label="Add to ${m.label}">
+    <header><div style="display:flex;justify-content:space-between;align-items:center"><strong>Add to ${m.label}</strong><button class="l-x" data-act="t-close" aria-label="Close">Esc</button></div>
+    <input class="field" id="tq" data-act="t-q" value="${esc(T.q)}" placeholder="What did you eat?" autocomplete="off" aria-describedby="tqh"><span id="tqh" class="hint">↑ ↓ to move, Enter to choose</span></header>
+    <div class="t-list" data-slot="t-results">${tResults()}</div></div>`;
+  const f=byId[T.food];
+  return `<div class="t-scrim" data-act="t-close"></div><div class="t-sheet" role="dialog" aria-modal="true" aria-label="How much ${esc(pretty(f.name))}">
+    <header><button class="g-link" data-act="t-back" style="align-self:flex-start">‹ Back to search</button><strong style="overflow-wrap:anywhere">${esc(pretty(f.name))}</strong></header>
+    <div class="t-list"><div class="t-portions" role="radiogroup" aria-label="Serving size">${f.portions.map((p,i)=>`<button class="t-portion" role="radio" aria-checked="${T.p===i}" data-act="t-p" data-i="${i}"><span>${esc(p[0])}</span><span class="hint num">${p[1]} g</span></button>`).join('')}</div>
+    <div style="padding:0 16px 14px"><label class="hint" for="tdesc">In your own words (optional)</label><input id="tdesc" class="field" placeholder="e.g. from the lunch wagon, with shoyu" style="margin-top:6px"></div></div>
+    <div class="t-foot"><div class="stepper"><button data-act="t-dec" aria-label="Less">−</button><input class="num" data-act="t-qty" inputmode="decimal" value="${fmtQty(T.qty)}" aria-label="Amount"><button data-act="t-inc" aria-label="More">+</button></div>
+    <span class="hint num" style="flex:1">${T.p!=null?Math.round(f.kcal100*f.portions[T.p][1]*T.qty/100)+' kcal':'Choose a serving'}</span>
+    <button class="btn" data-act="t-add">Add</button>${T.err?`<div class="err" style="flex-basis:100%">${esc(T.err)}</div>`:''}</div></div>`;
+}
+function timeline(){
+  return `<div class="t-wrap">
+    <div class="hint">Day 3 of 4 · Friday, Dec 12</div>
+    <div class="t-total"><b class="num">${total().toLocaleString()}</b><span class="hint">kcal logged so far</span></div>
+    ${MEALS.map(m=>{const list=entries.map((e,i)=>({e,i})).filter(x=>x.e.meal===m.key);
+      return `<section class="t-meal ${list.length?'filled':''}"><span class="t-dot" aria-hidden="true"></span>
+      <div class="t-mhead"><h2>${m.label}</h2><span class="hint">${m.time}</span>${list.length?`<span class="hint num" style="margin-left:auto">${list.reduce((s,x)=>s+kcal(x.e),0)} kcal</span>`:''}</div>
+      ${list.length?`<div class="t-card">${list.map(({e,i})=>`<div class="t-entry ${i===T.justAdded?'enter':''}"><span class="name">${esc(pretty(byId[e.food].name))}<br><span class="hint">${esc(portionText(e))}</span></span><span class="num hint">${kcal(e)}</span><button class="l-x" data-act="rm" data-i="${i}" aria-label="Remove">✕</button></div>`).join('')}</div>`:''}
+      <button class="t-add" data-act="t-open" data-k="${m.key}">+ Add food${list.length?'':' to '+m.label.toLowerCase()}</button></section>`;}).join('')}
+    <div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn">Save &amp; see results</button></div>
+  </div>${T.open?tSheet():''}`;
+}
+
+/* ===== Variant 3: Guided (one question at a time) ===== */
+const G = {meal:0,step:'search',q:'',food:null,p:null,qty:1,err:null};
+function gResults(){
+  const r=search(G.q); if(r.mode==='none') return '';
+  return `<p class="hint" style="margin:14px 0 0">${searchHeader(G.q,r)}</p>`+sorted(r).slice(0,8).map(f=>`<button class="g-res" data-act="g-pick" data-id="${f.id}">${esc(pretty(f.name))} ${origin(f)}</button>`).join('');
+}
+function guided(){
+  const steps = MEALS.length+1, review = G.meal>=MEALS.length;
+  const bar = `<div class="g-steps" aria-label="Step ${G.meal+1} of ${steps}">${Array.from({length:steps},(_,i)=>`<span class="g-step ${i<G.meal?'done':i===G.meal?'now':''}"></span>`).join('')}</div>`;
+  if(review){
+    return `<div class="g-wrap enter">${bar}<h1 class="g-q">Here’s your day. Anything missing?</h1><p class="hint">${total().toLocaleString()} kcal from ${entries.length} foods.</p>
+    ${MEALS.map((m,mi)=>{const list=entries.map((e,i)=>({e,i})).filter(x=>x.e.meal===m.key);return `<div class="g-review"><h3 style="display:flex;justify-content:space-between">${m.label}<button class="g-link" style="padding:0" data-act="g-goto" data-m="${mi}">Edit</button></h3>${list.length?list.map(({e})=>`<div class="row"><span>${esc(pretty(byId[e.food].name))}<br><span class="hint">${esc(portionText(e))}</span></span><span class="num hint">${kcal(e)}</span></div>`).join(''):`<div class="row hint">Nothing</div>`}</div>`}).join('')}
+    </div><div class="g-bar"><div class="g-bar-in"><button class="g-link" data-act="g-goto" data-m="${MEALS.length-1}">‹ Back</button><button class="btn">Save &amp; see results</button></div></div>`;
+  }
+  const m=MEALS[G.meal], list=entries.map((e,i)=>({e,i})).filter(x=>x.e.meal===m.key);
+  const chips = list.length?`<div class="g-chips">${list.map(({e,i})=>`<span class="g-chip enter"><span>${esc(pretty(byId[e.food].name))} · ${esc(portionText(e))}</span><button data-act="rm" data-i="${i}" aria-label="Remove">✕</button></span>`).join('')}</div>`:'';
+  if(G.step==='portion'){
+    const f=byId[G.food];
+    return `<div class="g-wrap enter">${bar}<button class="g-link" data-act="g-back">‹ ${esc(m.label)}</button>
+      <h1 class="g-q">How much ${esc(pretty(f.name).toLowerCase())}?</h1>
+      <div class="g-grid" role="radiogroup" aria-label="Serving size">${f.portions.map((p,i)=>`<button class="g-por" role="radio" aria-checked="${G.p===i}" data-act="g-p" data-i="${i}"><span>${esc(p[0])}</span><span class="hint num">${p[1]} g</span></button>`).join('')}</div>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span style="font-weight:600">How many?</span><div class="stepper"><button data-act="g-dec" aria-label="Less">−</button><input class="num" data-act="g-qty" inputmode="decimal" value="${fmtQty(G.qty)}" aria-label="Amount"><button data-act="g-inc" aria-label="More">+</button></div></div>
+      <div style="margin-top:18px"><label class="hint" for="gdesc">Anything to add, in your own words? (optional)</label><input id="gdesc" class="field" style="margin-top:6px" placeholder="e.g. homemade, extra shoyu"></div>
+      ${G.err?`<div class="err" style="margin-top:12px">${esc(G.err)}</div>`:''}
+    </div><div class="g-bar"><div class="g-bar-in"><span class="hint num">${G.p!=null?Math.round(f.kcal100*f.portions[G.p][1]*G.qty/100)+' kcal':''}</span><button class="btn" data-act="g-add">Add to ${esc(m.label.toLowerCase())}</button></div></div>`;
+  }
+  const q = m.key==='snacks'?'Any snacks or drinks today?':`What did you have for ${m.label.toLowerCase()}?`;
+  return `<div class="g-wrap enter">${bar}<div class="hint">${m.label} · around ${m.time}</div><h1 class="g-q">${list.length?'Anything else for '+m.label.toLowerCase()+'?':q}</h1>
+    ${chips}<input class="field g-big" data-act="g-q" value="${esc(G.q)}" placeholder="Type a food, like rice or poi" autocomplete="off" aria-label="Search foods">
+    <div data-slot="g-results">${gResults()}</div>
+  </div><div class="g-bar"><div class="g-bar-in">${G.meal?`<button class="g-link" data-act="g-goto" data-m="${G.meal-1}">‹ Back</button>`:'<span></span>'}<button class="btn ${list.length?'':'btn-ghost'}" data-act="g-next">${list.length?'Done with '+m.label.toLowerCase()+' →':'I didn’t have '+(m.key==='snacks'?'any':m.label.toLowerCase())+' →'}</button></div></div>`;
+}
+
+/* ===== Interaction wiring (delegated) ===== */
+const variants = [ledger, timeline, guided];
+function rerender(focusSel){
+  const a=document.activeElement, sel=focusSel||(a&&a.id?'#'+a.id:null);
+  stage.innerHTML = variants[current]();
+  if(sel){const el=stage.querySelector(sel); if(el){el.focus(); if(el.setSelectionRange&&el.value!=null&&el.type!=='number') el.setSelectionRange(el.value.length,el.value.length);}}
+}
+function slot(name,html){const s=stage.querySelector(`[data-slot="${name}"]`); if(s) s.innerHTML=html;}
+document.addEventListener('input',e=>{
+  const act=e.target.dataset.act; if(!act) return; const v=e.target.value;
+  if(act==='l-q'){L.q=v;L.open=null;slot('l-results',lResults());}
+  if(act==='l-qty'){L.qty=v;}
+  if(act==='t-q'){T.q=v;T.hl=0;slot('t-results',tResults());}
+  if(act==='t-qty'){const n=parseQty(v);if(n)T.qty=n;}
+  if(act==='g-q'){G.q=v;slot('g-results',gResults());}
+  if(act==='g-qty'){const n=parseQty(v);if(n)G.qty=n;}
+});
+document.addEventListener('change',e=>{ if(e.target.dataset.act==='l-p'){L.p=e.target.value===''?null:+e.target.value;} });
+document.addEventListener('keydown',e=>{
+  if(e.target.dataset&&e.target.dataset.act==='t-q'){
+    const n=sorted(search(T.q)).length;
+    if(e.key==='ArrowDown'&&n){e.preventDefault();T.hl=(T.hl+1)%n;slot('t-results',tResults());}
+    if(e.key==='ArrowUp'&&n){e.preventDefault();T.hl=(T.hl-1+n)%n;slot('t-results',tResults());}
+    if(e.key==='Enter'&&n){const f=sorted(search(T.q))[T.hl];T.food=f.id;T.step='portion';T.p=f.portions.length===1?0:null;T.qty=1;T.err=null;rerender();}
+  }
+  if(e.key==='Escape'&&T.open&&current===1){T.open=null;rerender();}
+  if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.act==='l-qty'){stage.querySelector('[data-act="l-add"]')?.click();}
+},true);
+document.getElementById('stage').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]'); if(!b) return; const a=b.dataset.act;
+  if(a==='rm'){removeAt(+b.dataset.i);L.justAdded=T.justAdded=-1;return rerender();}
+  // Ledger
+  if(a==='l-meal'){L.meal=b.dataset.k;L.err=null;return rerender('#lq');}
+  if(a==='l-open'){const id=b.dataset.id;L.open=L.open===id?null:id;const f=byId[id];L.p=f.portions.length===1?0:null;L.qty='1';L.err=null;slot('l-results',lResults());return;}
+  if(a==='l-add'){L.err=addEntry(L.meal,L.open,L.p,parseQty(L.qty));if(!L.err){L.justAdded=entries.length-1;L.open=null;L.q='';return rerender('#lq');}return slot('l-results',lResults());}
+  // Timeline
+  if(a==='t-open'){T.open=b.dataset.k;T.step='search';T.q='';T.err=null;T.hl=0;return rerender('#tq');}
+  if(a==='t-close'){T.open=null;return rerender();}
+  if(a==='t-pick'){const f=byId[b.dataset.id];T.food=f.id;T.step='portion';T.p=f.portions.length===1?0:null;T.qty=1;T.err=null;return rerender();}
+  if(a==='t-back'){T.step='search';return rerender('#tq');}
+  if(a==='t-p'){T.p=+b.dataset.i;T.err=null;return rerender();}
+  if(a==='t-inc'){T.qty=Math.min(99,T.qty+0.5);return rerender();}
+  if(a==='t-dec'){T.qty=Math.max(0.5,T.qty-0.5);return rerender();}
+  if(a==='t-add'){T.err=addEntry(T.open,T.food,T.p,T.qty);if(!T.err){T.justAdded=entries.length-1;T.open=null;}return rerender();}
+  // Guided
+  if(a==='g-pick'){const f=byId[b.dataset.id];G.food=f.id;G.step='portion';G.p=f.portions.length===1?0:null;G.qty=1;G.err=null;rerender();return window.scrollTo(0,0);}
+  if(a==='g-back'){G.step='search';return rerender();}
+  if(a==='g-p'){G.p=+b.dataset.i;G.err=null;return rerender();}
+  if(a==='g-inc'){G.qty=Math.min(99,G.qty+0.5);return rerender();}
+  if(a==='g-dec'){G.qty=Math.max(0.5,G.qty-0.5);return rerender();}
+  if(a==='g-add'){G.err=addEntry(MEALS[G.meal].key,G.food,G.p,G.qty);if(!G.err){G.step='search';G.q='';}return rerender();}
+  if(a==='g-next'){G.meal++;G.step='search';G.q='';rerender();return window.scrollTo(0,0);}
+  if(a==='g-goto'){G.meal=+b.dataset.m;G.step='search';G.q='';rerender();return window.scrollTo(0,0);}
+});
+
+/* ===== Picker wiring (PICKER.md reference, verbatim) ===== */
+const stage = document.getElementById('stage');
+const picker = document.querySelector('.proto-picker');
+const highlight = picker.querySelector('.proto-picker-highlight');
+const items = [...picker.querySelectorAll('.proto-picker-item:not(.proto-picker-replay)')];
+const replay = picker.querySelector('.proto-picker-replay');
+let current = 0;
+
+function moveHighlight() {
+  const el = items[current];
+  highlight.style.width = el.offsetWidth + 'px';
+  highlight.style.transform = `translateX(${el.offsetLeft}px)`;
+}
+
+function mount(i) {
+  stage.innerHTML = '';
+  // Clear first, render next frame, so entrance animations re-run.
+  requestAnimationFrame(() => { stage.innerHTML = variants[i](); });
+}
+
+function setActive(i) {
+  if (i < 0 || i >= variants.length) return;
+  current = i;
+  items.forEach((el, j) => {
+    el.toggleAttribute('data-active', j === i);
+    if (j === i) el.setAttribute('aria-current', 'true');
+    else el.removeAttribute('aria-current');
+  });
+  moveHighlight();
+  const url = new URL(location);
+  url.searchParams.set('v', i + 1);
+  history.replaceState(null, '', url);
+  mount(i);
+}
+
+items.forEach((el, i) => el.addEventListener('click', () => setActive(i)));
+replay?.addEventListener('click', () => mount(current));
+window.addEventListener('resize', moveHighlight);
+
+document.addEventListener('keydown', (e) => {
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const num = parseInt(e.key, 10);
+  if (num >= 1 && num <= variants.length) setActive(num - 1);
+  else if (e.key === 'ArrowRight') setActive((current + 1) % variants.length);
+  else if (e.key === 'ArrowLeft') setActive((current - 1 + variants.length) % variants.length);
+  else if (e.key === 'r' || e.key === 'R') mount(current);
+});
+
+const requested = parseInt(new URLSearchParams(location.search).get('v'), 10);
+setActive(requested >= 1 && requested <= variants.length ? requested - 1 : 0);
+// Enable the slide only after first paint, so load doesn't animate.
+requestAnimationFrame(() => requestAnimationFrame(() => picker.setAttribute('data-ready', '')));
+</script>
+</body>
+</html>
