@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PacTrac diet entry: web app mockups A, B, C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1C2321; --ink2:#55605B; --ink3:#8A938F; --line:#E3E6E2; --line2:#EEF0EC; --bg:#F4F4F1; --paper:#FFFFFF;
+  --accent:#2F6B4F; --accent-soft:#E7F0EA;
+  /* food-group colors: muted, one per group, used as small markers only */
+  --g-grain:#C48A2C; --g-veg:#4F8A4A; --g-fruit:#C2553A; --g-dairy:#3F7A99; --g-protein:#7A5A9E; --g-other:#9A9A92;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+.page{max-width:1360px;margin:0 auto;padding:40px 40px 80px}
+.page>header h1{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
+.page>header p{margin:0;color:var(--ink2);max-width:760px;line-height:1.5}
+.variant{margin-top:56px}
+.vhead{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.vletter{width:36px;height:36px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.vhead h2{margin:0;font-size:20px}
+.vhead p{margin:0;color:var(--ink2)}
+.frame{width:1280px;max-width:100%;background:var(--paper);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 12px 32px rgba(0,0,0,.07);overflow:hidden;border:1px solid var(--line)}
+.chrome{height:34px;background:#ECECE8;display:flex;align-items:center;gap:6px;padding:0 14px}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#D5D5D0}
+.chrome span{margin-left:14px;background:#fff;border-radius:6px;padding:3px 12px;font-size:12px;color:var(--ink3);width:360px}
+.btn{white-space:nowrap;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:600;background:var(--accent);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.input{border:1px solid #CDD2CD;border-radius:8px;padding:9px 12px;font:inherit;background:#fff;width:100%}
+.input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.muted{color:var(--ink2)} .faint{color:var(--ink3)}
+.num{font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.note{margin-top:12px;font-size:13px;color:var(--ink2);max-width:900px;line-height:1.5}
+.note b{color:var(--ink)}
+
+/* ---------- A: Workbench ---------- */
+.a-top{display:flex;align-items:center;gap:24px;padding:12px 24px;border-bottom:1px solid var(--line)}
+.a-top .logo{font-weight:700;font-size:16px}
+.a-top nav{display:flex;gap:4px}
+.a-top nav a{padding:6px 10px;border-radius:6px;color:var(--ink2);text-decoration:none}
+.a-top nav a.on{background:var(--bg);color:var(--ink);font-weight:600}
+.a-body{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:640px}
+.a-main{padding:20px 24px;border-right:1px solid var(--line)}
+.a-meals{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;width:max-content}
+.a-meals button{border:0;background:#fff;padding:8px 16px;font:inherit;color:var(--ink2);border-right:1px solid var(--line);cursor:pointer}
+.a-meals button:last-child{border-right:0}
+.a-meals button.on{background:var(--ink);color:#fff;font-weight:600}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th{font-size:12px;font-weight:600;color:var(--ink3);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tr.sel td{background:var(--accent-soft)}
+td select{font:inherit;border:1px solid #CDD2CD;border-radius:6px;padding:5px 6px;background:#fff;max-width:220px}
+td input{font:inherit;border:1px solid #CDD2CD;border-radius:6px;padding:5px 6px;width:56px;text-align:right}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--ink3)}
+.a-side{padding:20px;background:#FAFAF8}
+.a-side h3{margin:0 0 2px;font-size:15px}
+.a-group{margin-top:16px}
+.a-group .gh{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.a-item{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line2)}
+.a-item .n{flex:1;min-width:0}
+.a-item small{display:block;color:var(--ink3)}
+
+/* ---------- B: Plate builder ---------- */
+.b-body{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:680px}
+.b-side{background:#FAFAF8;border-right:1px solid var(--line);padding:20px 16px;display:flex;flex-direction:column;gap:4px}
+.b-side .logo{font-weight:700;font-size:16px;margin-bottom:16px}
+.b-meal{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;color:var(--ink2)}
+.b-meal.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.b-meal .bar{display:flex;gap:2px}
+.b-meal .bar i{width:6px;height:14px;border-radius:2px}
+.b-main{padding:22px 28px}
+.b-hero{display:flex;gap:28px;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:12px}
+.ring{width:112px;height:112px;border-radius:50%;flex:none;position:relative;background:conic-gradient(var(--g-grain) 0 34%,#fff 34% 34.6%,var(--g-veg) 34.6% 52%,#fff 52% 52.6%,var(--g-fruit) 52.6% 58%,#fff 58% 58.6%,var(--g-dairy) 58.6% 72%,#fff 72% 72.6%,var(--g-protein) 72.6% 100%)}
+.ring::after{content:"";position:absolute;inset:14px;border-radius:50%;background:#fff}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;z-index:1;text-align:center;font-weight:700;font-size:18px;line-height:1.1}
+.ring small{display:block;font-size:11px;font-weight:500;color:var(--ink3)}
+.gbars{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.gbar b{display:block;font-size:13px}
+.gbar .t{height:6px;background:var(--line2);border-radius:3px;margin:8px 0 4px;overflow:hidden}
+.gbar .t i{display:block;height:100%;border-radius:3px}
+.gbar span{font-size:12px;color:var(--ink2)}
+.b-search{display:flex;gap:10px;margin:22px 0 6px}
+.b-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.b-card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;position:relative}
+.b-card .top{display:flex;gap:10px;align-items:flex-start}
+.mono{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none;color:#fff}
+.b-card .nm{font-weight:600;line-height:1.3}
+.b-card .sub{font-size:12px;color:var(--ink3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;background:#fff;cursor:pointer}
+.chip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.b-card.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.b-tray{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.b-tray .row{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line2)}
+
+/* ---------- C: Food diary ---------- */
+.c-body{display:grid;grid-template-columns:minmax(0,1fr) 320px;min-height:680px;background:#FBFAF6}
+.c-main{padding:36px 56px}
+.serif{font-family:Newsreader,Georgia,serif}
+.c-date{font-size:13px;color:var(--ink3);letter-spacing:.06em;text-transform:uppercase}
+.c-title{font-family:Newsreader,Georgia,serif;font-size:40px;font-weight:500;margin:6px 0 26px;letter-spacing:-.01em}
+.c-meal{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.c-meal .when{font-family:Newsreader,Georgia,serif;font-size:20px}
+.c-meal .when small{display:block;font-family:Inter,sans-serif;font-size:12px;color:var(--ink3);margin-top:2px}
+.c-line{display:flex;align-items:baseline;gap:10px;padding:5px 0;font-size:16px}
+.c-line .amt{color:var(--ink2);min-width:0}
+.c-line .k{margin-left:auto;font-size:13px;color:var(--ink3)}
+.c-compose{margin-top:8px;border:1px solid #CDD2CD;border-radius:10px;background:#fff;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+.c-compose .slot{border-bottom:2px solid var(--accent);padding:0 2px;color:var(--accent);font-weight:600}
+.c-compose .slot.empty{color:var(--ink3);border-bottom-style:dashed;font-weight:400}
+.c-sugg{margin-top:6px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.c-sugg div{padding:8px 12px;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line2)}
+.c-sugg div:last-child{border-bottom:0}
+.c-sugg .on{background:var(--accent-soft)}
+.c-side{border-left:1px solid var(--line);padding:36px 24px;display:flex;flex-direction:column;gap:18px}
+.c-stat{font-family:Newsreader,Georgia,serif;font-size:44px;line-height:1}
+.c-meter{display:grid;gap:10px}
+.c-meter div{display:grid;grid-template-columns:70px 1fr 60px;gap:10px;align-items:center;font-size:13px}
+.c-meter .t{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.c-meter .t i{display:block;height:100%}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <h1>Diet entry: three web app directions</h1>
+  <p>Same day of food in each. No food pictures: instead, every food gets a small color marker for its food group (grains, vegetables, fruit, dairy, protein). Every food in the database has a group, so the marker never goes missing. Foods without group data get a neutral gray marker, which also flags them for the data team.</p>
+  <div class="legend" style="margin-top:12px"><span><i class="dot" style="background:var(--g-grain)"></i>Grains</span><span><i class="dot" style="background:var(--g-veg)"></i>Vegetables</span><span><i class="dot" style="background:var(--g-fruit)"></i>Fruit</span><span><i class="dot" style="background:var(--g-dairy)"></i>Dairy</span><span><i class="dot" style="background:var(--g-protein)"></i>Protein</span><span><i class="dot" style="background:var(--g-other)"></i>No group data</span></div>
+</header>
+
+<!-- ================= A ================= -->
+<section class="variant">
+  <div class="vhead"><div class="vletter">A</div><h2>Workbench</h2><p>Fast, dense, keyboard-friendly. Search results are a table; pick a serving and amount right in the row.</p></div>
+  <div class="frame">
+    <div class="chrome"><i></i><i></i><i></i><span>pactrac.app/day/2026-12-12/food</span></div>
+    <div class="a-top"><span class="logo">PacTrac</span><nav><a class="on" href="#">Food</a><a href="#">Activity</a><a href="#">Results</a></nav><span class="muted" style="margin-left:auto">Participant 100234 · Day 3 of 4 · Fri, Dec 12</span></div>
+    <div class="a-body">
+      <div class="a-main">
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+          <div class="a-meals"><button>Breakfast</button><button>Lunch</button><button class="on">Dinner</button><button>Snacks</button></div>
+          <span class="muted">Time eaten</span><input class="input num" value="06:30 PM" style="width:110px">
+          <span class="muted">Where</span><select class="input" style="width:150px"><option>Home</option></select>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:10px"><input class="input" value="rice white" aria-label="Search foods"><button class="btn ghost">Frequent foods</button></div>
+        <p class="muted" style="margin:10px 0 6px">7 foods contain “rice” and “white” <span class="faint">· ↑↓ to move, Enter to add</span></p>
+        <table>
+          <thead><tr><th style="width:4%"></th><th style="width:46%">Food</th><th style="width:28%">Serving</th><th style="width:10%">Amount</th><th style="width:12%"></th></tr></thead>
+          <tbody>
+            <tr><td><i class="dot" style="background:var(--g-grain)"></i></td><td>Rice, white, cooked, short-grain<div class="code">118720/100201</div></td><td><select><option>Choose…</option></select></td><td><input value="1"></td><td><button class="btn ghost" style="padding:5px 10px">Add</button></td></tr>
+            <tr class="sel"><td><i class="dot" style="background:var(--g-grain)"></i></td><td><b>Rice, white, enriched, long grain, cooked, no salt</b><div class="code">118710/100101</div></td><td><select><option>1 cup (158 g)</option></select></td><td><input value="1.5"></td><td><button class="btn" style="padding:5px 10px">Add</button></td></tr>
+            <tr><td><i class="dot" style="background:var(--g-grain)"></i></td><td>Rice, white, glutinous, cooked<div class="code">118730/100201</div></td><td><select><option>Choose…</option></select></td><td><input value="1"></td><td><button class="btn ghost" style="padding:5px 10px">Add</button></td></tr>
+            <tr><td><i class="dot" style="background:var(--g-grain)"></i></td><td>Rice, white, with gandule beans (Puerto Rican)<div class="code">118790/100201</div></td><td><select><option>Choose…</option></select></td><td><input value="1"></td><td><button class="btn ghost" style="padding:5px 10px">Add</button></td></tr>
+            <tr><td><i class="dot" style="background:var(--g-other)"></i></td><td>Rice, white and wild, mix, prepared <span class="faint">· no group data</span><div class="code">118795/100201</div></td><td><select><option>Choose…</option></select></td><td><input value="1"></td><td><button class="btn ghost" style="padding:5px 10px">Add</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="a-side">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Friday so far</h3><b class="num">1,067 kcal</b></div>
+        <div class="a-group"><div class="gh"><span>Breakfast · 07:30 AM</span><span class="num">259</span></div>
+          <div class="a-item"><i class="dot" style="background:var(--g-dairy)"></i><div class="n">Milk, nonfat<small>2 × 1 cup</small></div><span class="num faint">167</span></div>
+          <div class="a-item"><i class="dot" style="background:var(--g-protein)"></i><div class="n">Eggs, whole, fried<small>1 large</small></div><span class="num faint">90</span></div>
+          <div class="a-item"><i class="dot" style="background:var(--g-other)"></i><div class="n">Coffee, brewed<small>1 cup</small></div><span class="num faint">2</span></div></div>
+        <div class="a-group"><div class="gh"><span>Lunch · 12:15 PM</span><span class="num">370</span></div>
+          <div class="a-item"><i class="dot" style="background:var(--g-grain)"></i><div class="n">Musubi, Spam<small>1 piece</small></div><span class="num faint">364</span></div>
+          <div class="a-item"><i class="dot" style="background:var(--g-veg)"></i><div class="n">Kimchi, napa cabbage<small>¼ cup</small></div><span class="num faint">6</span></div></div>
+        <div class="a-group"><div class="gh"><span>Dinner · 06:30 PM</span><span class="num">438</span></div>
+          <div class="a-item"><i class="dot" style="background:var(--g-protein)"></i><div class="n">Chicken adobo<small>2 × 1 piece</small></div><span class="num faint">418</span></div>
+          <div class="a-item"><i class="dot" style="background:var(--g-veg)"></i><div class="n">Pak choy, cooked<small>1 cup</small></div><span class="num faint">20</span></div></div>
+        <div style="display:flex;justify-content:flex-end;margin-top:20px"><button class="btn">Save &amp; analyze</button></div>
+      </aside>
+    </div>
+  </div>
+  <p class="note"><b>Best for</b> research staff entering recalls from paper, and repeat participants. <b>Cost:</b> looks like a spreadsheet to a first-time user. Closest to the legacy workflow, so training material carries over.</p>
+</section>
+
+<!-- ================= B ================= -->
+<section class="variant">
+  <div class="vhead"><div class="vletter">B</div><h2>Plate builder</h2><p>Food-group balance is always on screen. Results are cards with portion chips, so picking a size is one click.</p></div>
+  <div class="frame">
+    <div class="chrome"><i></i><i></i><i></i><span>pactrac.app/day/2026-12-12/food</span></div>
+    <div class="b-body">
+      <nav class="b-side">
+        <div class="logo">PacTrac</div>
+        <div class="faint" style="font-size:12px;margin:0 12px 6px">FRIDAY, DEC 12</div>
+        <div class="b-meal">Breakfast<span class="bar"><i style="background:var(--g-dairy)"></i><i style="background:var(--g-protein)"></i><i style="background:var(--g-other)"></i></span></div>
+        <div class="b-meal">Lunch<span class="bar"><i style="background:var(--g-grain)"></i><i style="background:var(--g-veg)"></i></span></div>
+        <div class="b-meal on">Dinner<span class="bar"><i style="background:var(--g-protein)"></i><i style="background:var(--g-veg)"></i></span></div>
+        <div class="b-meal">Snacks<span class="faint" style="font-size:12px">empty</span></div>
+        <div style="margin-top:auto;border-top:1px solid var(--line);padding-top:14px" class="muted">Activity<br><br>Results</div>
+      </nav>
+      <main class="b-main">
+        <div class="b-hero">
+          <div class="ring"><span><div>1,067<small>of 2,070 kcal</small></div></span></div>
+          <div class="gbars">
+            <div class="gbar"><b>Grains</b><div class="t"><i style="width:75%;background:var(--g-grain)"></i></div><span class="num">4.5 / 6 oz</span></div>
+            <div class="gbar"><b>Vegetables</b><div class="t"><i style="width:60%;background:var(--g-veg)"></i></div><span class="num">1.5 / 2.5 cups</span></div>
+            <div class="gbar"><b>Fruit</b><div class="t"><i style="width:0%;background:var(--g-fruit)"></i></div><span class="num">0 / 2 cups</span></div>
+            <div class="gbar"><b>Dairy</b><div class="t"><i style="width:66%;background:var(--g-dairy)"></i></div><span class="num">2 / 3 cups</span></div>
+            <div class="gbar"><b>Protein</b><div class="t"><i style="width:100%;background:var(--g-protein)"></i></div><span class="num">6 / 5.5 oz</span></div>
+          </div>
+        </div>
+        <div class="b-search"><input class="input" value="rice" aria-label="Search foods" style="font-size:15px;padding:11px 14px"><button class="btn ghost">Frequent</button><button class="btn ghost">Recent</button></div>
+        <p class="muted" style="margin:0">Adding to <b>Dinner</b> at 6:30 PM · 24 matches for “rice”</p>
+        <div class="b-cards">
+          <div class="b-card sel"><div class="top"><span class="mono" style="background:var(--g-grain)">GR</span><div><div class="nm">Rice, white, cooked, short-grain</div><div class="sub">Grains</div></div></div>
+            <div class="chips"><span class="chip on">1 scoop (½ cup)</span><span class="chip">1 cup</span><span class="chip">1 musubi portion</span></div>
+            <div style="display:flex;gap:8px;align-items:center"><span class="muted">×</span><input class="input num" value="2" style="width:64px;padding:6px 8px"><span class="faint num" style="flex:1">242 kcal</span><button class="btn" style="padding:6px 12px">Add</button></div></div>
+          <div class="b-card"><div class="top"><span class="mono" style="background:var(--g-grain)">GR</span><div><div class="nm">Rice, brown, medium-grain, cooked</div><div class="sub">Grains</div></div></div>
+            <div class="chips"><span class="chip">½ cup</span><span class="chip">1 cup</span></div></div>
+          <div class="b-card"><div class="top"><span class="mono" style="background:var(--g-grain)">GR</span><div><div class="nm">Rice, fried, with pork (Chinese)</div><div class="sub">Grains · mixed dish</div></div></div>
+            <div class="chips"><span class="chip">1 cup</span><span class="chip">1 plate (2 cups)</span></div></div>
+          <div class="b-card"><div class="top"><span class="mono" style="background:var(--g-grain)">GR</span><div><div class="nm">Red rice (hineksa agaga)</div><div class="sub">Grains · Guamanian</div></div></div>
+            <div class="chips"><span class="chip">½ cup</span><span class="chip">1 cup</span></div></div>
+          <div class="b-card"><div class="top"><span class="mono" style="background:var(--g-dairy)">DA</span><div><div class="nm">Rice pudding, made with whole milk</div><div class="sub">Dairy · dessert</div></div></div>
+            <div class="chips"><span class="chip">½ cup</span></div></div>
+          <div class="b-card"><div class="top"><span class="mono" style="background:var(--g-other)">—</span><div><div class="nm">Rice cake, puffed, plain</div><div class="sub">No food-group data</div></div></div>
+            <div class="chips"><span class="chip">1 cake</span><span class="chip">2 cakes</span></div></div>
+        </div>
+        <div class="b-tray"><b>Dinner</b><span class="faint"> · 2 foods · 438 kcal</span>
+          <div class="row"><span class="mono" style="background:var(--g-protein);width:24px;height:24px;font-size:10px">PR</span><span style="flex:1">Chicken adobo <span class="faint">· 2 × 1 piece</span></span><span class="num faint">418</span><button class="btn ghost" style="padding:3px 8px">Edit</button></div>
+          <div class="row"><span class="mono" style="background:var(--g-veg);width:24px;height:24px;font-size:10px">VG</span><span style="flex:1">Pak choy, cooked <span class="faint">· 1 cup</span></span><span class="num faint">20</span><button class="btn ghost" style="padding:3px 8px">Edit</button></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <p class="note"><b>Best for</b> participants and guest "Check It Out" users. The balance strip teaches as you log. <b>Cost:</b> the cards show fewer results per screen than A, and the strip needs food-group data that isn't available for every food.</p>
+</section>
+
+<!-- ================= C ================= -->
+<section class="variant">
+  <div class="vhead"><div class="vletter">C</div><h2>Food diary</h2><p>Reads like a written diary. You add a food by completing a sentence: amount, serving, food.</p></div>
+  <div class="frame">
+    <div class="chrome"><i></i><i></i><i></i><span>pactrac.app/day/2026-12-12/food</span></div>
+    <div class="c-body">
+      <main class="c-main">
+        <div class="c-date">Day 3 of 4 · Friday, December 12</div>
+        <div class="c-title">What did you eat today?</div>
+        <div class="c-meal"><div class="when">Breakfast<small>7:30 AM · home</small></div><div>
+          <div class="c-line"><i class="dot" style="background:var(--g-dairy)"></i><span>Nonfat milk</span><span class="amt">2 cups</span><span class="k num">167</span></div>
+          <div class="c-line"><i class="dot" style="background:var(--g-protein)"></i><span>Fried egg</span><span class="amt">1 large</span><span class="k num">90</span></div>
+          <div class="c-line"><i class="dot" style="background:var(--g-other)"></i><span>Brewed coffee</span><span class="amt">1 cup</span><span class="k num">2</span></div></div></div>
+        <div class="c-meal"><div class="when">Lunch<small>12:15 PM · work</small></div><div>
+          <div class="c-line"><i class="dot" style="background:var(--g-grain)"></i><span>Spam musubi</span><span class="amt">1 piece</span><span class="k num">364</span></div>
+          <div class="c-line"><i class="dot" style="background:var(--g-veg)"></i><span>Napa cabbage kimchi</span><span class="amt">¼ cup</span><span class="k num">6</span></div></div></div>
+        <div class="c-meal"><div class="when">Dinner<small>6:30 PM · home</small></div><div>
+          <div class="c-line"><i class="dot" style="background:var(--g-protein)"></i><span>Chicken adobo</span><span class="amt">2 pieces</span><span class="k num">418</span></div>
+          <div class="c-line"><i class="dot" style="background:var(--g-veg)"></i><span>Cooked pak choy</span><span class="amt">1 cup</span><span class="k num">20</span></div>
+          <div class="c-compose"><span class="slot">2</span><span class="slot">scoops</span><span>of</span><span class="slot">short-grain white rice|</span></div>
+          <div class="c-sugg">
+            <div class="on"><i class="dot" style="background:var(--g-grain)"></i><span style="flex:1">Rice, white, cooked, short-grain</span><span class="faint">scoop · cup · musubi portion</span></div>
+            <div><i class="dot" style="background:var(--g-grain)"></i><span style="flex:1">Rice, white, glutinous, cooked</span><span class="faint">cup</span></div>
+            <div><i class="dot" style="background:var(--g-grain)"></i><span style="flex:1">Rice, white, enriched, long grain, cooked, no salt</span><span class="faint">½ cup · cup</span></div>
+          </div>
+          <div class="faint" style="font-size:12px;margin-top:6px">Enter to add · Tab to change the serving · type a number first to set the amount</div>
+        </div></div>
+        <div class="c-meal"><div class="when">Snacks<small>any time</small></div><div><span class="muted" style="font-size:15px">+ Add a snack or drink</span></div></div>
+      </main>
+      <aside class="c-side">
+        <div><div class="faint" style="font-size:12px;text-transform:uppercase;letter-spacing:.06em">So far</div><div class="c-stat num">1,067</div><div class="muted">kcal of about 2,070</div></div>
+        <div class="c-meter">
+          <div><span>Grains</span><span class="t"><i style="width:75%;background:var(--g-grain)"></i></span><span class="num faint">4.5/6</span></div>
+          <div><span>Vegetables</span><span class="t"><i style="width:60%;background:var(--g-veg)"></i></span><span class="num faint">1.5/2.5</span></div>
+          <div><span>Fruit</span><span class="t"><i style="width:0%;background:var(--g-fruit)"></i></span><span class="num faint">0/2</span></div>
+          <div><span>Dairy</span><span class="t"><i style="width:66%;background:var(--g-dairy)"></i></span><span class="num faint">2/3</span></div>
+          <div><span>Protein</span><span class="t"><i style="width:100%;background:var(--g-protein)"></i></span><span class="num faint">6/5.5</span></div>
+        </div>
+        <div class="muted" style="font-size:13px;line-height:1.5;border-top:1px solid var(--line);padding-top:14px">No fruit yet today. Your results will compare the whole day against your plan.</div>
+        <button class="btn" style="margin-top:auto">Finish the day</button>
+      </aside>
+    </div>
+  </div>
+  <p class="note"><b>Best for</b> adults filling in their own day, especially less tech-savvy participants: it reads naturally and has little chrome. <b>Cost:</b> the sentence entry needs good parsing and clear fallbacks. It is the least like the legacy screens, so it needs the most user testing.</p>
+</section>
+</div>
+</body>
+</html>

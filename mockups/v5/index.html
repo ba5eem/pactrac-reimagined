@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PacTrac diet entry: round 3, mockups C, D, E, F</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#E9E7E1;color:#1A1A1A;font-family:Inter,system-ui,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+.page{max-width:1360px;margin:0 auto;padding:40px 40px 80px}
+.page>header h1{font-size:26px;margin:0 0 6px}
+.page>header p{margin:0;color:#555;max-width:780px;line-height:1.5}
+.variant{margin-top:56px}
+.vhead{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.vletter{width:36px;height:36px;border-radius:10px;background:#1A1A1A;color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.vhead h2{margin:0;font-size:20px}
+.vhead p{margin:0;color:#555}
+.frame{width:1280px;max-width:100%;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.12);overflow:hidden}
+.chrome{height:34px;background:#D9D7D1;display:flex;align-items:center;gap:6px;padding:0 14px}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#C2C0BA}
+.chrome span{margin-left:14px;background:#F4F3EF;border-radius:6px;padding:3px 12px;font-size:12px;color:#888;width:360px}
+.note{margin-top:12px;font-size:13px;color:#555;max-width:900px;line-height:1.5}
+.note b{color:#1A1A1A}
+.num{font-variant-numeric:tabular-nums}
+
+/* ============ C: Plate canvas ============ */
+.C{background:#FAFAF7;display:grid;grid-template-columns:360px minmax(0,1fr);min-height:740px}
+.C-left{border-right:1px solid #E4E2DC;padding:28px 24px;display:flex;flex-direction:column;gap:14px;background:#fff}
+.C-left .logo{font-weight:700;font-size:16px}
+.C-tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#F1F0EB;border-radius:10px;padding:3px}
+.C-tabs div{text-align:center;padding:7px 0;border-radius:8px;font-size:13px;color:#666}
+.C-tabs div.on{background:#fff;color:#111;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.C-in{border:1px solid #D2D0C9;border-radius:10px;padding:11px 12px;font:inherit;width:100%}
+.C-res{display:flex;flex-direction:column}
+.C-res div{display:flex;align-items:center;gap:10px;padding:10px 8px;border-radius:8px;cursor:grab}
+.C-res div.on{background:#F1F0EB}
+.C-res .sw{width:10px;height:10px;border-radius:3px;flex:none}
+.C-res .nm{flex:1;min-width:0}
+.C-res small{color:#888}
+.C-right{position:relative;padding:28px 36px;display:flex;flex-direction:column}
+.C-head{display:flex;justify-content:space-between;align-items:baseline}
+.C-head h2{margin:0;font-size:22px;font-weight:600}
+.C-stage{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:28px;align-items:center}
+.plate{position:relative;width:440px;height:440px;margin:0 auto}
+.plate svg{position:absolute;inset:0}
+.food{position:absolute;transform:translate(-50%,-50%);background:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.12);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.food small{font-weight:400;color:#777}
+.food.ghost{background:transparent;border:1.5px dashed #2F6B4F;color:#2F6B4F;box-shadow:none}
+.C-side{display:flex;flex-direction:column;gap:12px}
+.C-g{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;font-size:13px}
+.C-g i{width:12px;height:12px;border-radius:3px}
+.C-g span:last-child{color:#777}
+.C-pop{position:absolute;left:250px;top:70px;width:220px;background:#fff;border-radius:12px;box-shadow:0 14px 36px rgba(0,0,0,.18);padding:14px;z-index:2}
+.C-pop .sz{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.C-pop .sz div{border:1px solid #E1DFD8;border-radius:8px;padding:8px 10px;display:flex;justify-content:space-between;font-size:13px}
+.C-pop .sz div.on{border-color:#2F6B4F;background:#EAF2EC;font-weight:600}
+.C-btn{background:#2F6B4F;color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:600}
+/* shared plate bits */
+.pl{position:relative}
+.pl svg{position:absolute;inset:0;width:100%;height:100%}
+.pill{position:absolute;transform:translate(-50%,-50%);background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.12);white-space:nowrap}
+.pill small{font-weight:400;color:#777}
+.top{display:flex;align-items:center;gap:20px;padding:14px 28px;border-bottom:1px solid #E4E2DC;background:#fff}
+.top .logo{font-weight:700;font-size:16px}
+.top nav{display:flex;gap:4px}.top nav a{padding:6px 10px;border-radius:6px;color:#666;text-decoration:none}.top nav a.on{background:#F1F0EB;color:#111;font-weight:600}
+.btn{background:#2F6B4F;color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:600;white-space:nowrap}
+.btn.ghost{background:#fff;color:#111;border:1px solid #D2D0C9}
+.inp{border:1px solid #D2D0C9;border-radius:10px;padding:11px 12px;font:inherit;width:100%;background:#fff}
+.muted{color:#777}
+
+/* D: Day table */
+.D{background:#FAFAF7;min-height:760px}
+.D-meals{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:20px 28px}
+.D-card{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #E4E2DC;border-radius:14px;padding:12px 14px}
+.D-card.on{border-color:#2F6B4F;box-shadow:0 0 0 1px #2F6B4F}
+.D-card b{display:block;font-size:15px}
+.D-card span{font-size:12px;color:#777}
+.D-body{display:grid;grid-template-columns:460px minmax(0,1fr);gap:28px;padding:4px 28px 28px}
+.D-search{position:relative}
+.D-drop{margin-top:6px;background:#fff;border:1px solid #E4E2DC;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.08);overflow:hidden}
+.D-r{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #F0EEE9}
+.D-r:last-child{border-bottom:0}
+.D-r .sw{width:10px;height:10px;border-radius:3px;flex:none}
+.D-r.on{background:#F4F8F5;flex-wrap:wrap}
+.D-r .sizes{flex-basis:100%;display:flex;gap:6px;padding-left:20px;align-items:center;margin-top:8px}
+.chip{border:1px solid #D2D0C9;border-radius:999px;padding:5px 11px;font-size:12px;background:#fff}
+.chip.on{border-color:#2F6B4F;background:#EAF2EC;color:#2F6B4F;font-weight:600}
+.D-list{margin-top:18px}
+.D-li{display:grid;grid-template-columns:12px 1fr auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #EEECE6}
+.D-li i{width:10px;height:10px;border-radius:3px}
+
+/* E: Portion size */
+.E{background:#FAFAF7;display:grid;grid-template-columns:300px minmax(0,1fr) 320px;min-height:740px}
+.E-left{background:#fff;border-right:1px solid #E4E2DC;padding:24px 20px;display:flex;flex-direction:column;gap:12px}
+.E-res div{display:flex;gap:10px;align-items:center;padding:9px 8px;border-radius:8px}
+.E-res div.on{background:#F1F0EB}
+.E-res .sw{width:10px;height:10px;border-radius:3px;flex:none}
+.E-mid{padding:24px 28px;display:flex;flex-direction:column;align-items:center}
+.blob{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:11px;font-weight:600;line-height:1.2;padding:4px}
+.blob small{display:block;font-weight:400;opacity:.75}
+.blob.ghost{border:2px dashed #A67A22;background:rgba(217,164,65,.18);color:#7A5A16}
+.E-right{background:#fff;border-left:1px solid #E4E2DC;padding:24px;display:flex;flex-direction:column;gap:16px}
+.slider{position:relative;height:56px;margin-top:6px}
+.slider .track{position:absolute;left:0;right:0;top:12px;height:6px;border-radius:3px;background:#ECE9E2}
+.slider .fill{position:absolute;left:0;top:12px;height:6px;border-radius:3px;background:#D9A441;width:38%}
+.slider .thumb{position:absolute;top:4px;left:38%;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #D9A441;transform:translateX(-50%);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.slider .tick{position:absolute;top:32px;transform:translateX(-50%);font-size:11px;color:#777;white-space:nowrap}
+.slider .tick::before{content:"";position:absolute;left:50%;top:-16px;width:2px;height:8px;background:#C9C4B8}
+.compare{display:flex;gap:12px;align-items:center;background:#FBF6EA;border-radius:12px;padding:12px;font-size:13px;line-height:1.4}
+.compare .ball{width:44px;height:44px;border-radius:50%;background:#D9E86A;flex:none;box-shadow:inset -4px -4px 0 rgba(0,0,0,.08)}
+
+/* F: Table setting */
+.F{background:#ECE7DD;display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:780px}
+.F-table{position:relative;padding:24px 32px;display:flex;flex-direction:column}
+.F-mat{position:relative;margin:18px auto 0;width:720px;height:470px;border-radius:28px;background:#E2D9C9;box-shadow:inset 0 0 0 10px #E7DFD1}
+.F-mat .lbl{position:absolute;font-size:11px;font-weight:600;letter-spacing:1.2px;color:#8B7E6A;text-transform:uppercase;transform:translateX(-50%)}
+.glass{position:absolute;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff 0,#E8F0F4 55%,#D5E3EA 100%);box-shadow:0 6px 14px rgba(60,50,30,.15);display:grid;place-items:center;text-align:center;font-size:11px;font-weight:600;color:#3F6F8C}
+.bowl{position:absolute;border-radius:50%;background:#fff;box-shadow:0 6px 14px rgba(60,50,30,.15),inset 0 0 0 10px #F4F1EA;display:grid;place-items:center;text-align:center;font-size:11px;color:#777}
+.F-day{display:flex;gap:12px;justify-content:center;margin-top:20px}
+.F-day div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#6B604F;padding:8px 10px;border-radius:12px}
+.F-day div.on{background:#fff;color:#111;font-weight:600}
+.F-menu{background:#FFFDF8;border-left:1px solid #DCD3C3;padding:26px 24px;display:flex;flex-direction:column;gap:14px}
+.F-menu h3{margin:0;font-size:18px}
+.F-res div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #EEE8DC;font-size:14px}
+.F-res div span:last-child{color:#999;font-size:12px}
+.F-res div.on{font-weight:600}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <h1>Diet entry, round 3: the plate, four ways</h1>
+  <p><b>C</b> is the one you picked, unchanged. <b>D</b>, <b>E</b> and <b>F</b> keep its plate and change one big thing each: D shows the whole day, E makes portion size visible, F adds a glass and a side bowl so every food has a place. Same day of food in all four.</p>
+</header>
+<!-- ===================== C ===================== -->
+<section class="variant">
+  <div class="vhead"><div class="vletter">C</div><h2>Fill the Plate <span style="font-size:13px;font-weight:600;color:#2F6B4F;background:#EAF2EC;border-radius:6px;padding:2px 8px;vertical-align:middle">your pick</span></h2><p>Each meal is a real plate split into food-group sections. Drag a food onto the plate, or press Enter, and it lands in its section.</p></div>
+  <div class="frame">
+    <div class="chrome"><i></i><i></i><i></i><span>pactrac.app/day/2026-12-12/food</span></div>
+    <div class="C">
+      <aside class="C-left">
+        <div class="logo">PacTrac</div>
+        <div class="C-tabs"><div>Bkfst</div><div>Lunch</div><div class="on">Dinner</div><div>Snack</div></div>
+        <input class="C-in" value="rice" aria-label="Search foods">
+        <div style="font-size:12px;color:#888">24 foods · drag onto the plate, or press Enter</div>
+        <div class="C-res">
+          <div class="on"><span class="sw" style="background:#D9A441"></span><span class="nm">Rice, white, cooked, short-grain</span><small>⠿</small></div>
+          <div><span class="sw" style="background:#D9A441"></span><span class="nm">Rice, brown, medium-grain, cooked</span><small>⠿</small></div>
+          <div><span class="sw" style="background:#D9A441"></span><span class="nm">Rice, fried, with pork (Chinese)</span><small>⠿</small></div>
+          <div><span class="sw" style="background:#D9A441"></span><span class="nm">Red rice (hineksa agaga)</span><small>⠿</small></div>
+          <div><span class="sw" style="background:#6E9BB5"></span><span class="nm">Rice pudding, whole milk</span><small>⠿</small></div>
+          <div><span class="sw" style="background:#C9C6BE"></span><span class="nm">Rice cake, puffed, plain</span><small>⠿</small></div>
+        </div>
+        <div style="margin-top:auto;font-size:13px;color:#666">Friday, Dec 12 · Day 3 of 4</div>
+      </aside>
+      <main class="C-right">
+        <div class="C-head"><h2>Dinner <span style="font-weight:400;color:#888;font-size:15px">· 6:30 PM · home</span></h2><span class="num" style="color:#666">Day so far: <b style="color:#111">1,067 kcal</b></span></div>
+        <div class="C-stage">
+          <div class="plate">
+            <svg viewBox="0 0 520 520" aria-hidden="true">
+              <circle cx="260" cy="260" r="250" fill="#fff" stroke="#E4E2DC" stroke-width="2"/>
+              <circle cx="260" cy="260" r="205" fill="#FBFAF6" stroke="#EEECE6" stroke-width="2"/>
+              <!-- sections: grains, vegetables, fruit, protein (quarters) -->
+              <path d="M260 260 L260 55 A205 205 0 0 1 465 260 Z" fill="#F6E9CF"/>
+              <path d="M260 260 L465 260 A205 205 0 0 1 260 465 Z" fill="#E2EDDC"/>
+              <path d="M260 260 L260 465 A205 205 0 0 1 55 260 Z" fill="#F4DED6"/>
+              <path d="M260 260 L55 260 A205 205 0 0 1 260 55 Z" fill="#E7E0F0"/>
+              <line x1="260" y1="55" x2="260" y2="465" stroke="#fff" stroke-width="4"/><line x1="55" y1="260" x2="465" y2="260" stroke="#fff" stroke-width="4"/>
+              <text x="345" y="120" font-size="12" font-weight="600" fill="#A67A22" text-anchor="middle" letter-spacing="1.5">GRAINS</text>
+              <text x="345" y="410" font-size="12" font-weight="600" fill="#4E7F45" text-anchor="middle" letter-spacing="1.5">VEGETABLES</text>
+              <text x="175" y="410" font-size="12" font-weight="600" fill="#B0563E" text-anchor="middle" letter-spacing="1.5">FRUIT</text>
+              <text x="175" y="120" font-size="12" font-weight="600" fill="#6E5796" text-anchor="middle" letter-spacing="1.5">PROTEIN</text>
+              <!-- dairy cup -->
+              <circle cx="470" cy="70" r="44" fill="#E3EDF3" stroke="#fff" stroke-width="4"/>
+              <text x="470" y="75" font-size="11" font-weight="600" fill="#3F6F8C" text-anchor="middle" letter-spacing="1.2">DAIRY</text>
+            </svg>
+            <div class="food" style="left:148px;top:161px">Chicken adobo <small>2 pc</small></div>
+            <div class="food" style="left:288px;top:279px">Pak choy <small>1 cup</small></div>
+            <div class="food ghost" style="left:292px;top:161px">Drop rice here</div>
+            <div style="position:absolute;left:148px;top:279px;transform:translate(-50%,-50%);font-size:12px;color:#B0563E;font-style:italic">empty</div>
+
+        <div class="C-pop">
+          <div style="font-weight:600">Short-grain white rice</div>
+          <div style="font-size:12px;color:#888">How much?</div>
+          <div class="sz"><div class="on"><span>1 scoop (½ cup)</span><span>93 g</span></div><div><span>1 cup</span><span>186 g</span></div><div><span>1 musubi portion</span><span>110 g</span></div></div>
+          <div style="display:flex;align-items:center;gap:8px"><span>×</span><input class="C-in num" value="2" style="width:60px;padding:6px 8px"><span style="flex:1;color:#888" class="num">242 kcal</span><button class="C-btn">Add</button></div>
+        </div>
+          </div>
+          <div class="C-side">
+            <div style="font-weight:600">This plate</div>
+            <div class="C-g"><i style="background:#D9A441"></i><span>Grains</span><span>—</span></div>
+            <div class="C-g"><i style="background:#7FA874"></i><span>Vegetables</span><span>1 cup</span></div>
+            <div class="C-g"><i style="background:#D98466"></i><span>Fruit</span><span>—</span></div>
+            <div class="C-g"><i style="background:#9A84BE"></i><span>Protein</span><span>4 oz</span></div>
+            <div class="C-g"><i style="background:#6E9BB5"></i><span>Dairy</span><span>—</span></div>
+            <div style="border-top:1px solid #E4E2DC;padding-top:12px;font-size:13px;color:#666;line-height:1.5">Foods without food-group data sit on the rim of the plate, so they are still counted.</div>
+            <button class="C-btn" style="margin-top:8px">Done with dinner</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <p class="note"><b>Why it works:</b> the plate model (MyPlate) is what the results screen grades against, so logging and feedback share one picture, and gaps like "no fruit" are visible while you log. <b>Cost:</b> drag and drop needs a keyboard path too (Enter does the same thing), and mixed dishes have to pick one section.</p>
+</section>
+<!-- ===================== D ===================== -->
+<section class="variant">
+  <div class="vhead"><div class="vletter">D</div><h2>Day Table</h2><p>All four meals sit side by side as small plates, so the whole day is visible. The chosen meal opens as a big plate, and search drops down with portions inline.</p></div>
+  <div class="frame">
+    <div class="chrome"><i></i><i></i><i></i><span>pactrac.app/day/2026-12-12/food</span></div>
+    <div class="D">
+      <div class="top"><span class="logo">PacTrac</span><nav><a class="on" href="#">Food</a><a href="#">Activity</a><a href="#">Results</a></nav><span class="muted" style="margin-left:auto">Day 3 of 4 · Friday, Dec 12 · <b style="color:#111">1,067 kcal</b> so far</span></div>
+      <div class="D-meals">
+        <div class="D-card"><div class="pl" data-plate="g:0,p:1,v:0,f:0,d:1" style="width:64px;height:64px"></div><div><b>Breakfast</b><span>7:30 AM · 3 foods · 259 kcal</span></div></div>
+        <div class="D-card"><div class="pl" data-plate="g:1,p:0,v:1,f:0,d:0" style="width:64px;height:64px"></div><div><b>Lunch</b><span>12:15 PM · 2 foods · 370 kcal</span></div></div>
+        <div class="D-card on"><div class="pl" data-plate="g:0,p:1,v:1,f:0,d:0" style="width:64px;height:64px"></div><div><b>Dinner</b><span>6:30 PM · 2 foods · 438 kcal</span></div></div>
+        <div class="D-card" style="border-style:dashed"><div class="pl" data-plate="g:0,p:0,v:0,f:0,d:0" style="width:64px;height:64px"></div><div><b>Snacks</b><span>Nothing yet</span></div></div>
+      </div>
+      <div class="D-body">
+        <div class="pl" data-plate="g:0,p:1,v:1,f:0,d:0,labels:1" style="width:440px;height:440px">
+          <div class="pill" style="left:150px;top:165px">Chicken adobo <small>2 pc</small></div>
+          <div class="pill" style="left:290px;top:285px">Pak choy <small>1 cup</small></div>
+          <div class="pill" style="left:290px;top:165px;background:#F4F8F5;color:#2F6B4F;border:1.5px dashed #2F6B4F;box-shadow:none">+ White rice <small>2 scoops</small></div>
+        </div>
+        <div>
+          <div class="D-search"><input class="inp" value="rice" aria-label="Search foods" style="font-size:16px">
+            <div class="D-drop">
+              <div class="D-r on"><span class="sw" style="background:#D9A441"></span><b style="flex:1">Rice, white, cooked, short-grain</b><span class="muted">Grains</span>
+                <div class="sizes"><span class="chip on">1 scoop (½ cup)</span><span class="chip">1 cup</span><span class="chip">1 musubi portion</span><span class="muted" style="margin-left:8px">×</span><input class="inp" value="2" style="width:56px;padding:5px 8px"><span class="muted" style="flex:1">242 kcal</span><button class="btn">Add</button></div></div>
+              <div class="D-r"><span class="sw" style="background:#D9A441"></span><span style="flex:1">Rice, brown, medium-grain, cooked</span><span class="muted">Grains</span></div>
+              <div class="D-r"><span class="sw" style="background:#D9A441"></span><span style="flex:1">Rice, fried, with pork (Chinese)</span><span class="muted">Grains</span></div>
+              <div class="D-r"><span class="sw" style="background:#C9C6BE"></span><span style="flex:1">Rice cake, puffed, plain</span><span class="muted">No group data</span></div>
+            </div></div>
+          <div class="D-list"><div style="font-weight:600;margin-bottom:4px">On this plate</div>
+            <div class="D-li"><i style="background:#9A84BE"></i><span>Chicken adobo</span><span class="muted">2 pieces</span><span>418</span></div>
+            <div class="D-li"><i style="background:#7FA874"></i><span>Pak choy, cooked</span><span class="muted">1 cup</span><span>20</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="note"><b>Why it works:</b> C's plate, plus the whole day in one row, so a skipped meal or a day with no fruit is obvious. Search works like a normal search box. <b>Cost:</b> the big plate is smaller than in C, and there is more on screen at once.</p>
+</section>
+
+<!-- ===================== E ===================== -->
+<section class="variant">
+  <div class="vhead"><div class="vletter">E</div><h2>Portion Size</h2><p>Foods appear on the plate as circles sized by how much was eaten. Choosing a portion grows the circle, with a real-world comparison.</p></div>
+  <div class="frame">
+    <div class="chrome"><i></i><i></i><i></i><span>pactrac.app/day/2026-12-12/food</span></div>
+    <div class="E">
+      <aside class="E-left">
+        <div style="font-weight:700">PacTrac</div>
+        <div class="muted" style="font-size:13px">Dinner · 6:30 PM · Friday, Dec 12</div>
+        <input class="inp" value="rice" aria-label="Search foods">
+        <div class="E-res">
+          <div class="on"><span class="sw" style="background:#D9A441"></span>Rice, white, cooked, short-grain</div>
+          <div><span class="sw" style="background:#D9A441"></span>Rice, brown, medium-grain, cooked</div>
+          <div><span class="sw" style="background:#D9A441"></span>Rice, fried, with pork (Chinese)</div>
+          <div><span class="sw" style="background:#D9A441"></span>Red rice (hineksa agaga)</div>
+          <div><span class="sw" style="background:#6E9BB5"></span>Rice pudding, whole milk</div>
+        </div>
+      </aside>
+      <main class="E-mid">
+        <div style="align-self:stretch;display:flex;justify-content:space-between"><b style="font-size:20px">Dinner</b><span class="muted">Day so far: <b style="color:#111">1,067 kcal</b></span></div>
+        <div class="pl" data-plate="g:0,p:0,v:0,f:0,d:0,labels:1,soft:1" style="width:460px;height:460px;margin-top:20px">
+          <div class="blob" style="left:150px;top:190px;width:120px;height:120px;background:#CFC2E3;color:#4E3B73">Chicken adobo<small>2 pieces · 220 g</small></div>
+          <div class="blob" style="left:300px;top:300px;width:104px;height:104px;background:#C8DDBF;color:#3E6A36">Pak choy<small>1 cup · 170 g</small></div>
+          <div class="blob ghost" style="left:305px;top:190px;width:112px;height:112px">White rice<small>2 scoops · 186 g</small></div>
+          <div style="position:absolute;left:150px;top:300px;transform:translate(-50%,-50%);font-size:12px;color:#B0563E;font-style:italic">no fruit yet</div>
+        </div>
+        <div class="muted" style="font-size:12px;margin-top:10px">Circle size = grams eaten, so a big plate of rice looks big.</div>
+      </main>
+      <aside class="E-right">
+        <div><div style="font-weight:600;font-size:16px">White rice, short-grain</div><div class="muted" style="font-size:12px">Grains · cooked</div></div>
+        <div><div style="font-size:13px;font-weight:600">How much?</div>
+          <div class="slider"><div class="track"></div><div class="fill"></div><div class="thumb"></div>
+            <span class="tick" style="left:0%">0</span><span class="tick" style="left:19%">1 scoop</span><span class="tick" style="left:38%">2 scoops</span><span class="tick" style="left:59%">1 musubi</span><span class="tick" style="left:76%">1 cup</span><span class="tick" style="left:100%">2 cups</span></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:28px;font-weight:700">2 scoops</span><span class="muted">186 g · 242 kcal</span></div>
+        <div class="compare"><div class="ball"></div><div><b>About two tennis balls.</b><br>One scoop (½ cup) is about the size of a tennis ball.</div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip on">2 scoops</span><span class="chip">or type: 1.5 cups</span></div>
+        <button class="btn" style="margin-top:auto">Put it on the plate</button>
+      </aside>
+    </div>
+  </div>
+  <p class="note"><b>Why it works:</b> portion size is where food recalls go most wrong, and this makes "how much" visible and comparable instead of a dropdown. <b>Cost:</b> needs portion-to-gram data and size comparisons for common measures, and very small foods (a teaspoon of shoyu) need a minimum circle size.</p>
+</section>
+
+<!-- ===================== F ===================== -->
+<section class="variant">
+  <div class="vhead"><div class="vletter">F</div><h2>Table Setting</h2><p>A top-down place setting: the plate, a glass for milk and drinks, and a side bowl for everything else. The day's meals run along the bottom.</p></div>
+  <div class="frame">
+    <div class="chrome"><i></i><i></i><i></i><span>pactrac.app/day/2026-12-12/food</span></div>
+    <div class="F">
+      <div class="F-table">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-weight:700;font-size:16px">PacTrac</span><span style="color:#6B604F">Friday, Dec 12 · Day 3 of 4 · <b style="color:#111">1,067 kcal</b> so far</span></div>
+        <div class="F-mat">
+          <div class="pl" data-plate="g:0,p:1,v:1,f:0,d:0,labels:1" style="position:absolute;left:190px;top:25px;width:420px;height:420px">
+            <div class="pill" style="left:143px;top:158px">Chicken adobo <small>2 pc</small></div>
+            <div class="pill" style="left:275px;top:270px">Pak choy <small>1 cup</small></div>
+            <div class="pill" style="left:278px;top:158px;background:#F4F8F5;color:#2F6B4F;border:1.5px dashed #2F6B4F;box-shadow:none">+ White rice</div>
+          </div>
+          <div class="glass" style="left:630px;top:40px;width:76px;height:76px">Dairy &amp;<br>drinks</div>
+          <div class="bowl" style="left:50px;top:300px;width:120px;height:120px">Side bowl<br><small>condiments,<br>other foods</small></div>
+          <span class="lbl" style="left:668px;top:124px">empty</span>
+        </div>
+        <div class="F-day">
+          <div><div class="pl" data-plate="g:0,p:1,v:0,f:0,d:1" style="width:48px;height:48px"></div>Breakfast</div>
+          <div><div class="pl" data-plate="g:1,p:0,v:1,f:0,d:0" style="width:48px;height:48px"></div>Lunch</div>
+          <div class="on"><div class="pl" data-plate="g:0,p:1,v:1,f:0,d:0" style="width:48px;height:48px"></div>Dinner</div>
+          <div><div class="pl" data-plate="g:0,p:0,v:0,f:0,d:0" style="width:48px;height:48px;opacity:.6"></div>Snacks</div>
+        </div>
+      </div>
+      <aside class="F-menu">
+        <div class="muted" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase">Dinner · 6:30 PM · home</div>
+        <h3>What else was on the table?</h3>
+        <input class="inp" value="rice" aria-label="Search foods">
+        <div class="F-res">
+          <div class="on"><span>Rice, white, cooked, short-grain</span><span>plate</span></div>
+          <div><span>Rice, brown, medium-grain, cooked</span><span>plate</span></div>
+          <div><span>Rice pudding, whole milk</span><span>glass</span></div>
+          <div><span>Shoyu (soy sauce)</span><span>side bowl</span></div>
+        </div>
+        <div style="background:#F4F0E6;border-radius:12px;padding:14px">
+          <div style="font-weight:600">Short-grain white rice</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0"><span class="chip on">1 scoop (½ cup)</span><span class="chip">1 cup</span><span class="chip">musubi portion</span></div>
+          <div style="display:flex;gap:8px;align-items:center"><span class="muted">×</span><input class="inp" value="2" style="width:56px;padding:6px 8px"><span class="muted" style="flex:1">242 kcal</span><button class="btn">Add</button></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <p class="note"><b>Why it works:</b> every food has an obvious home, including drinks and foods with no group data (the side bowl), so nothing is left out. It feels like describing a real meal. <b>Cost:</b> the table takes the most space of the four, and the extra objects need clear labels to avoid looking decorative.</p>
+</section>
+</div>
+<script>
+// Draws the food-group plate into any element with data-plate="g:1,p:0,...".
+const COL={p:['#E7E0F0','#9A84BE'],g:['#F6E9CF','#D9A441'],f:['#F4DED6','#D98466'],v:['#E2EDDC','#7FA874']};
+const LBL={p:['PROTEIN','#6E5796'],g:['GRAINS','#A67A22'],f:['FRUIT','#B0563E'],v:['VEGETABLES','#4E7F45']};
+document.querySelectorAll('[data-plate]').forEach(el=>{
+  const o=Object.fromEntries(el.dataset.plate.split(',').map(kv=>{const[k,v]=kv.split(':');return[k,+v]}));
+  const q=[['p',180,270],['g',270,360],['v',0,90],['f',90,180]];
+  const R=205,c=260,pt=a=>[c+R*Math.cos(a*Math.PI/180),c+R*Math.sin(a*Math.PI/180)];
+  let s=`<circle cx="260" cy="260" r="252" fill="#fff" stroke="#E4E2DC" stroke-width="3"/>`;
+  for(const[k,a0,a1]of q){const[x0,y0]=pt(a0),[x1,y1]=pt(a1);const fill=o[k]&&!o.soft?COL[k][0]:(o.soft?COL[k][0]:'#F5F3EE');
+    s+=`<path d="M260 260 L${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} Z" fill="${o.labels||o[k]?fill:'#F5F3EE'}"/>`;}
+  s+=`<line x1="260" y1="55" x2="260" y2="465" stroke="#fff" stroke-width="6"/><line x1="55" y1="260" x2="465" y2="260" stroke="#fff" stroke-width="6"/>`;
+  if(!o.labels){for(const[k]of q)if(o[k]){}}
+  if(o.labels){s+=[['p',175,120],['g',345,120],['v',345,410],['f',175,410]].map(([k,x,y])=>`<text x="${x}" y="${y}" font-size="13" font-weight="600" fill="${LBL[k][1]}" text-anchor="middle" letter-spacing="1.5" font-family="Inter,sans-serif">${LBL[k][0]}</text>`).join('');}
+  else{ // mini plate: colour only filled quarters strongly
+    s=s.replace(/fill="(#E7E0F0|#F6E9CF|#E2EDDC|#F4DED6)"/g,(m,h)=>{const k=Object.keys(COL).find(k=>COL[k][0]===h);return `fill="${COL[k][1]}"`});
+    if(o.d) s+=`<circle cx="470" cy="70" r="46" fill="#6E9BB5" stroke="#fff" stroke-width="8"/>`;}
+  el.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 520 520" aria-hidden="true">${s}</svg>`);
+});
+</script>
+</body>
+</html>

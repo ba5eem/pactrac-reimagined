@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PacTrac — Island Plate mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF6E9; --paper:#FFFDF8; --ink:#2A1A12; --ink2:#6B5448;
+  --tomato:#E8492F; --mango:#F7A51C; --papaya:#FF8B5E; --kale:#2E7D4F; --lime:#A6D152;
+  --ube:#7A55B5; --taro:#E9DDF7; --ocean:#127C8C; --sky:#D7F0F2; --coco:#F3E3CC;
+  --display:"Fraunces",Georgia,serif; --body:"DM Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--body);color:var(--ink);background:
+  radial-gradient(circle at 8% 4%,#FFE2B8 0,transparent 28%),
+  radial-gradient(circle at 92% 18%,#FFD3C2 0,transparent 26%),
+  radial-gradient(circle at 70% 88%,#DDF1D0 0,transparent 30%),var(--cream)}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.01em}
+.page{max-width:1440px;margin:0 auto;padding:48px 32px 80px}
+.intro{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;margin-bottom:40px}
+.intro h1{font-size:56px;line-height:1;font-weight:800}
+.intro h1 em{font-style:normal;color:var(--tomato)}
+.intro p{max-width:520px;color:var(--ink2);font-size:17px;line-height:1.5;margin:0}
+.swatches{display:flex;gap:6px}
+.swatches span{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.06)}
+.row{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start;justify-content:center}
+.label{font-family:var(--display);font-weight:600;font-size:18px;margin:0 0 12px 6px}
+.label small{font-family:var(--body);font-weight:400;font-size:13px;color:var(--ink2);display:block;margin-top:2px}
+
+/* phone frame */
+.phone{width:390px;height:844px;border-radius:48px;background:#1d1410;padding:12px;box-shadow:0 30px 60px rgba(80,40,10,.25)}
+.screen{width:100%;height:100%;border-radius:38px;overflow:hidden;position:relative;background:var(--paper);display:flex;flex-direction:column}
+.status{height:44px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font-size:14px;font-weight:700}
+.scroll{flex:1;overflow:auto;padding:0 20px 110px}
+.scroll::-webkit-scrollbar{display:none}
+.tabbar{position:absolute;left:14px;right:14px;bottom:14px;height:68px;border-radius:24px;background:var(--ink);display:flex;justify-content:space-around;align-items:center;color:#F5E6D6}
+.tabbar div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;opacity:.6}
+.tabbar div.on{opacity:1;color:var(--mango)}
+.tabbar b{font-size:22px}
+.tabbar .fab{width:58px;height:58px;border-radius:50%;background:var(--tomato);color:#fff;display:grid;place-items:center;font-size:30px;margin-top:-34px;box-shadow:0 8px 20px rgba(232,73,47,.45);opacity:1!important}
+
+/* home */
+.hello{font-size:30px;font-weight:800;line-height:1.05;margin:6px 0 4px}
+.sub{color:var(--ink2);font-size:14px}
+.days{display:flex;gap:8px;margin:16px 0 18px}
+.days div{flex:1;border-radius:16px;padding:8px 0;text-align:center;background:var(--coco);font-size:12px;color:var(--ink2)}
+.days div b{display:block;font-size:17px;color:var(--ink);font-family:var(--display)}
+.days .done{background:var(--lime)}
+.days .today{background:var(--tomato);color:#fff}.days .today b{color:#fff}
+.plate-card{background:linear-gradient(145deg,#FFE9C7,#FFD9B5);border-radius:28px;padding:18px;display:flex;gap:16px;align-items:center}
+.plate{width:132px;height:132px;border-radius:50%;flex:none;position:relative;
+  background:conic-gradient(var(--mango) 0 30%,var(--kale) 30% 52%,var(--tomato) 52% 62%,var(--ocean) 62% 72%,var(--ube) 72% 92%,#EFE4D3 92% 100%);
+  box-shadow:0 0 0 8px #fff,0 10px 24px rgba(120,60,10,.2)}
+.plate::after{content:"";position:absolute;inset:18%;border-radius:50%;background:#fff;box-shadow:inset 0 2px 6px rgba(0,0,0,.08)}
+.plate span{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-family:var(--display);font-weight:800;font-size:20px;line-height:1;text-align:center}
+.plate span small{display:block;font-family:var(--body);font-size:10px;font-weight:500;color:var(--ink2)}
+.legend{display:grid;gap:6px;font-size:13px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.meal{margin-top:16px;border-radius:24px;padding:16px;position:relative;overflow:hidden}
+.meal h3{font-size:20px;display:flex;justify-content:space-between;align-items:baseline}
+.meal h3 small{font-family:var(--body);font-size:13px;font-weight:500;opacity:.75}
+.foods{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.food{background:rgba(255,255,255,.75);border-radius:999px;padding:6px 12px 6px 6px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500}
+.food .e{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:17px}
+.add-chip{border:2px dashed currentColor;background:transparent;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;font-size:13px;color:inherit;opacity:.8}
+.bfast{background:#FFE7A3}.lunch{background:#CFEBD8}.dinner{background:var(--taro)}.snack{background:var(--sky)}
+.meal .deco{position:absolute;right:-10px;top:-14px;font-size:64px;opacity:.25;transform:rotate(12deg)}
+
+/* search */
+.searchbar{display:flex;align-items:center;gap:10px;background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 6px 20px rgba(120,60,10,.12);margin:8px 0 14px;border:2px solid var(--mango)}
+.searchbar input{border:0;outline:none;font:inherit;font-size:17px;flex:1;background:transparent;min-width:0}
+.cats{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;border-radius:16px;padding:10px 12px;font-size:13px;font-weight:700;display:flex;flex-direction:column;gap:4px;min-width:84px}
+.cat b{font-size:26px}
+.result{display:flex;gap:12px;align-items:center;background:#fff;border-radius:20px;padding:10px;margin-top:10px;box-shadow:0 2px 0 rgba(120,60,10,.06)}
+.result .pic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:30px;flex:none}
+.result .t{flex:1;min-width:0}
+.result .t b{display:block;font-size:15px}
+.result .t span{font-size:12px;color:var(--ink2)}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:6px;margin-left:4px}
+.plus{width:36px;height:36px;border-radius:50%;background:var(--kale);color:#fff;display:grid;place-items:center;font-size:22px;flex:none}
+.hint{font-size:13px;color:var(--ink2);margin:14px 2px 0}
+
+/* portion sheet */
+.sheet-bg{position:absolute;inset:0;background:rgba(42,26,18,.35)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-radius:32px 32px 0 0;padding:14px 20px 26px}
+.grab{width:44px;height:5px;border-radius:3px;background:#E3D3C0;margin:0 auto 14px}
+.hero{display:flex;gap:14px;align-items:center}
+.hero .pic{width:72px;height:72px;border-radius:22px;background:#FFF0C9;display:grid;place-items:center;font-size:42px}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.size{border-radius:20px;background:#fff;border:2px solid #F0E3D2;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:700;text-align:center}
+.size .bowl{border-radius:50% 50% 46% 46%/30% 30% 70% 70%;background:linear-gradient(#fff 0 30%,#F3E9DA 30%);box-shadow:inset 0 -3px 0 #E2D2BC;display:grid;place-items:end center}
+.size .bowl i{display:block;border-radius:50% 50% 20% 20%;background:#fff;box-shadow:0 0 0 2px #EADBC5 inset}
+.size.on{border-color:var(--tomato);background:#FFF1EC}
+.qty{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:20px;padding:8px}
+.qty button{width:52px;height:52px;border-radius:16px;border:0;font-size:26px;font-weight:700;background:var(--coco);color:var(--ink)}
+.qty b{font-family:var(--display);font-size:34px}
+.cta{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;border:0;border-radius:20px;padding:17px;background:var(--tomato);color:#fff;font:inherit;font-weight:700;font-size:17px;margin-top:14px;box-shadow:0 8px 18px rgba(232,73,47,.35)}
+
+/* results */
+.score{border-radius:28px;padding:20px;background:var(--kale);color:#F4FBEF;position:relative;overflow:hidden}
+.score h2{font-size:26px;line-height:1.1}
+.score .big{font-family:var(--display);font-size:64px;font-weight:800;line-height:1;color:var(--lime)}
+.score .deco{position:absolute;right:-6px;bottom:-14px;font-size:90px;opacity:.9}
+.bars{display:grid;gap:12px;margin-top:18px}
+.bar{background:#fff;border-radius:20px;padding:12px 14px}
+.bar .top{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.bar .top span:last-child{font-weight:500;color:var(--ink2)}
+.track{height:14px;border-radius:999px;background:#F2E8DA;margin-top:8px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:999px}
+.tips{display:grid;gap:10px;margin-top:16px}
+.tip{border-radius:20px;padding:14px;display:flex;gap:12px;align-items:center;font-size:14px}
+.tip b{font-size:28px}
+
+/* activity */
+.act-hero{border-radius:28px;padding:20px;background:linear-gradient(135deg,var(--ocean),#2BA7A0);color:#fff}
+.act-hero .ring{width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--mango) 0 100%,rgba(255,255,255,.2) 0);display:grid;place-items:center;float:right;margin-left:12px}
+.act-hero .ring div{width:92px;height:92px;border-radius:50%;background:#1F9592;display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:800;font-size:30px;line-height:1}
+.act-hero .ring small{display:block;font-family:var(--body);font-size:11px;font-weight:500}
+.dayline{margin-top:18px;height:34px;border-radius:12px;display:flex;overflow:hidden;font-size:10px;font-weight:700;color:#fff}
+.dayline div{display:grid;place-items:center}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.tile{border-radius:22px;padding:14px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between;font-weight:700}
+.tile b{font-size:34px}
+.tile span{font-size:12px;font-weight:500;opacity:.8}
+
+/* desktop */
+.desk{width:1280px;max-width:100%;border-radius:22px;background:var(--paper);box-shadow:0 30px 60px rgba(80,40,10,.18);overflow:hidden}
+.desk-top{height:40px;background:#F1E4D2;display:flex;align-items:center;gap:7px;padding:0 16px}
+.desk-top i{width:12px;height:12px;border-radius:50%;background:#E3CDB2}
+.desk-body{display:grid;grid-template-columns:220px 1fr 340px;min-height:720px}
+.side{background:var(--ink);color:#F5E6D6;padding:24px 18px;display:flex;flex-direction:column;gap:6px}
+.side .logo{font-family:var(--display);font-weight:800;font-size:26px;color:var(--mango);margin-bottom:18px}
+.side a{color:inherit;text-decoration:none;padding:10px 12px;border-radius:12px;opacity:.7;font-weight:500}
+.side a.on{background:rgba(247,165,28,.16);opacity:1;color:var(--mango)}
+.mid{padding:28px}
+.mealtabs{display:flex;gap:10px;margin:18px 0}
+.mealtabs div{border-radius:16px;padding:10px 16px;font-weight:700;font-size:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 2px 0 rgba(120,60,10,.06)}
+.card .pic{height:96px;border-radius:16px;display:grid;place-items:center;font-size:52px;margin-bottom:10px}
+.card b{display:block;font-size:15px}
+.card span{font-size:12px;color:var(--ink2)}
+.right{background:#FFF0DB;padding:24px;display:flex;flex-direction:column;gap:14px}
+.trayitem{display:flex;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:8px 10px;font-size:13px}
+.trayitem .e{font-size:24px}
+.trayitem div{flex:1}
+.trayitem small{display:block;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="intro">
+    <div>
+      <div class="sub" style="font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tomato)">PacTrac reimagined · direction 2</div>
+      <h1>Island <em>Plate</em></h1>
+    </div>
+    <p>Logging food should feel like describing a meal, not filling a form. Warm market colors, real food pictures, portions you can see, and a plate that fills up as you go.</p>
+    <div class="swatches" aria-label="Palette"><span style="background:var(--tomato)"></span><span style="background:var(--mango)"></span><span style="background:var(--papaya)"></span><span style="background:var(--kale)"></span><span style="background:var(--lime)"></span><span style="background:var(--ocean)"></span><span style="background:var(--ube)"></span></div>
+  </div>
+
+  <div class="row">
+    <!-- 1 Home -->
+    <div>
+      <p class="label">1 · Today’s plate<small>Home: the day fills up like a plate</small></p>
+      <div class="phone"><div class="screen">
+        <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="scroll">
+          <div class="sub">Friday, Dec 12 · Day 3 of 4</div>
+          <div class="hello">Aloha, Leilani 🌺<br>What’s on your plate?</div>
+          <div class="days"><div class="done">Tue<b>✓</b></div><div class="done">Wed<b>✓</b></div><div class="today">Fri<b>3</b></div><div>Sat<b>4</b></div></div>
+          <div class="plate-card">
+            <div class="plate"><span><div>1,486<small>of 2,070<br>kcal</small></div></span></div>
+            <div class="legend"><div><i style="background:var(--mango)"></i>Grains</div><div><i style="background:var(--kale)"></i>Veggies</div><div><i style="background:var(--tomato)"></i>Fruit</div><div><i style="background:var(--ocean)"></i>Milk</div><div><i style="background:var(--ube)"></i>Protein</div></div>
+          </div>
+          <div class="meal bfast"><span class="deco">🍳</span><h3>Breakfast <small>7:30 am · 259 kcal</small></h3>
+            <div class="foods"><span class="food"><span class="e">🥛</span>Skim milk ×2</span><span class="food"><span class="e">🍳</span>Fried egg</span><span class="food"><span class="e">☕</span>Coffee</span></div></div>
+          <div class="meal lunch"><span class="deco">🍙</span><h3>Lunch <small>12:15 pm · 370 kcal</small></h3>
+            <div class="foods"><span class="food"><span class="e">🍙</span>Spam musubi</span><span class="food"><span class="e">🥬</span>Kimchi</span></div></div>
+          <div class="meal dinner" style="color:#4B2F80"><span class="deco">🍲</span><h3>Dinner <small>6:30 pm</small></h3>
+            <div class="foods"><button class="add-chip">+ What did you eat?</button></div></div>
+          <div class="meal snack" style="color:#0B5C66"><span class="deco">🥭</span><h3>Snacks & drinks</h3>
+            <div class="foods"><button class="add-chip">+ Add a snack</button></div></div>
+        </div>
+        <div class="tabbar"><div class="on"><b>🍽️</b>Plate</div><div><b>🏃</b>Move</div><div class="fab">+</div><div><b>📊</b>Results</div><div><b>👤</b>Me</div></div>
+      </div></div>
+    </div>
+
+    <!-- 2 Search -->
+    <div>
+      <p class="label">2 · Find a food<small>Type, or browse by aisle. Try typing below.</small></p>
+      <div class="phone"><div class="screen">
+        <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="scroll">
+          <div class="sub">Adding to <b style="color:var(--ube)">Dinner</b></div>
+          <div class="searchbar"><span style="font-size:20px">🔍</span><input id="q" value="chicken" aria-label="Search foods"><span style="font-size:20px">🎙️</span></div>
+          <div class="cats">
+            <div class="cat" style="background:#FFE0D6;color:#A3301B"><b>🌺</b>Island favorites</div>
+            <div class="cat" style="background:#FFF0C9;color:#8A5A00"><b>🍚</b>Rice & noodles</div>
+            <div class="cat" style="background:#DCEFD6;color:#225C3A"><b>🥬</b>Veggies</div>
+            <div class="cat" style="background:#FFE3C4;color:#9A4A12"><b>🥭</b>Fruit</div>
+            <div class="cat" style="background:var(--taro);color:#4B2F80"><b>🍗</b>Meat & fish</div>
+            <div class="cat" style="background:var(--sky);color:#0B5C66"><b>🧃</b>Drinks</div>
+          </div>
+          <div id="results"></div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- 3 Portion -->
+    <div>
+      <p class="label">3 · How much?<small>Portions you can see, not a dropdown</small></p>
+      <div class="phone"><div class="screen" style="background:var(--cream)">
+        <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="scroll" style="opacity:.5;filter:blur(1px)">
+          <div class="searchbar"><span>🔍</span><input value="rice" aria-hidden="true" tabindex="-1"></div>
+          <div class="result"><div class="pic" style="background:#FFF0C9">🍚</div><div class="t"><b>White rice, short-grain</b><span>Cooked</span></div></div>
+        </div>
+        <div class="sheet-bg"></div>
+        <div class="sheet">
+          <div class="grab"></div>
+          <div class="hero"><div class="pic">🍚</div><div><h2 style="font-size:24px">White rice</h2><div class="sub">Short-grain, cooked · for Dinner</div></div></div>
+          <div class="sizes" id="sizes">
+            <div class="size on" data-g="93"><div class="bowl" style="width:56px;height:40px"><i style="width:30px;height:16px"></i></div>1 scoop<br><span style="font-weight:400;color:var(--ink2)">½ cup</span></div>
+            <div class="size" data-g="186"><div class="bowl" style="width:62px;height:44px"><i style="width:44px;height:24px"></i></div>1 cup<br><span style="font-weight:400;color:var(--ink2)">186 g</span></div>
+            <div class="size" data-g="110"><div style="width:56px;height:44px;display:grid;place-items:center;font-size:34px">🍙</div>Musubi size<br><span style="font-weight:400;color:var(--ink2)">110 g</span></div>
+          </div>
+          <div class="qty"><button id="minus" aria-label="Less">−</button><div style="text-align:center"><b id="n">2</b><div class="sub" id="kc">242 kcal</div></div><button id="plus" aria-label="More">+</button></div>
+          <input placeholder="✏️  Anything else? e.g. with furikake" style="width:100%;margin-top:12px;border:0;border-radius:16px;padding:14px;font:inherit;background:#fff">
+          <button class="cta">Add to Dinner 🍽️</button>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="row" style="margin-top:56px">
+    <!-- 4 Results -->
+    <div>
+      <p class="label">4 · How did today go?<small>Results in plain words, with one next step</small></p>
+      <div class="phone"><div class="screen">
+        <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="scroll">
+          <div class="score"><span class="deco">🥗</span><div class="sub" style="color:#CFE8C5">Friday’s plate</div><h2>Nice balance on grains & protein!</h2><div class="big">4/6</div><div style="font-size:13px;color:#CFE8C5">food groups on target</div></div>
+          <div class="bars">
+            <div class="bar"><div class="top"><span>🍚 Grains</span><span>5.5 of 6 oz</span></div><div class="track"><i style="width:92%;background:var(--mango)"></i></div></div>
+            <div class="bar"><div class="top"><span>🥬 Veggies</span><span>1.5 of 2.5 cups</span></div><div class="track"><i style="width:60%;background:var(--kale)"></i></div></div>
+            <div class="bar"><div class="top"><span>🥭 Fruit</span><span>0.5 of 2 cups</span></div><div class="track"><i style="width:25%;background:var(--tomato)"></i></div></div>
+            <div class="bar"><div class="top"><span>🥛 Milk</span><span>2 of 3 cups</span></div><div class="track"><i style="width:66%;background:var(--ocean)"></i></div></div>
+            <div class="bar"><div class="top"><span>🍗 Protein</span><span>6 of 5.5 oz</span></div><div class="track"><i style="width:100%;background:var(--ube)"></i></div></div>
+          </div>
+          <div class="tips">
+            <div class="tip" style="background:#FFE3C4"><b>🥭</b><div><strong>Add a fruit tomorrow</strong><br>A cup of papaya or a banana closes the gap.</div></div>
+            <div class="tip" style="background:var(--sky)"><b>🧂</b><div><strong>Sodium ran high</strong><br>2,410 mg. Spam and shoyu add up fast.</div></div>
+          </div>
+        </div>
+        <div class="tabbar"><div><b>🍽️</b>Plate</div><div><b>🏃</b>Move</div><div class="fab">+</div><div class="on"><b>📊</b>Results</div><div><b>👤</b>Me</div></div>
+      </div></div>
+    </div>
+
+    <!-- 5 Activity -->
+    <div>
+      <p class="label">5 · Move<small>Your day as a ribbon of activity</small></p>
+      <div class="phone"><div class="screen">
+        <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="scroll">
+          <div class="act-hero"><div class="ring"><div>100<small>Good!</small></div></div><div class="sub" style="color:#D6F3F2">Activity score</div><h2 style="font-size:26px;margin-top:4px">60 active minutes today 🎉</h2><div style="font-size:13px;margin-top:6px;color:#D6F3F2">342 kcal burned playing badminton</div><div style="clear:both"></div>
+            <div class="dayline"><div style="flex:7;background:#4B3A8C">😴 sleep</div><div style="flex:8;background:#8C7A6B">💻 sitting</div><div style="flex:1;background:var(--lime);color:var(--ink)">🚶</div><div style="flex:1;background:var(--mango);color:var(--ink)">🏸</div><div style="flex:7;background:rgba(255,255,255,.25)">add more…</div></div>
+          </div>
+          <h3 style="margin:20px 2px 0;font-size:20px">What did you do?</h3>
+          <div class="tiles">
+            <div class="tile" style="background:#FFE0D6;color:#A3301B"><b>🏄</b>Surfing<span>Water · vigorous</span></div>
+            <div class="tile" style="background:#DCEFD6;color:#225C3A"><b>🚶</b>Walking<span>Light to moderate</span></div>
+            <div class="tile" style="background:#FFF0C9;color:#8A5A00"><b>💃</b>Hula & dance<span>Moderate</span></div>
+            <div class="tile" style="background:var(--taro);color:#4B2F80"><b>🧹</b>Housework<span>Light</span></div>
+          </div>
+        </div>
+        <div class="tabbar"><div><b>🍽️</b>Plate</div><div class="on"><b>🏃</b>Move</div><div class="fab">+</div><div><b>📊</b>Results</div><div><b>👤</b>Me</div></div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- 6 Desktop -->
+  <div style="margin-top:56px">
+    <p class="label">6 · Desktop<small>Same language, wider table: browse, pick, and watch the tray fill</small></p>
+    <div class="desk">
+      <div class="desk-top"><i></i><i></i><i></i></div>
+      <div class="desk-body">
+        <nav class="side"><div class="logo">PacTrac</div><a class="on" href="#">🍽️ Plate</a><a href="#">🏃 Move</a><a href="#">📊 Results</a><a href="#">📅 My days</a><a href="#">👤 Profile</a></nav>
+        <main class="mid">
+          <div class="sub">Friday, Dec 12 · Day 3 of 4</div>
+          <h2 style="font-size:36px;font-weight:800">What’s for <span style="color:var(--ube)">dinner</span>?</h2>
+          <div class="mealtabs"><div style="background:#FFE7A3">🍳 Breakfast</div><div style="background:#CFEBD8">🍙 Lunch</div><div style="background:var(--ube);color:#fff">🍲 Dinner</div><div style="background:var(--sky)">🥭 Snacks</div></div>
+          <div class="searchbar" style="max-width:640px"><span style="font-size:20px">🔍</span><input value="poke" aria-label="Search"><span class="sub">12 matches</span></div>
+          <div class="grid3">
+            <div class="card"><div class="pic" style="background:#FFE0D6">🐟</div><b>Ahi poke, shoyu</b><span><span class="tag" style="background:#FFE0D6;color:#A3301B;margin:0">Hawaii</span> · ½ cup, 1 cup</span></div>
+            <div class="card"><div class="pic" style="background:#DCEFD6">🥗</div><b>Ahi poke, limu</b><span><span class="tag" style="background:#FFE0D6;color:#A3301B;margin:0">Hawaii</span> · ½ cup, 1 cup</span></div>
+            <div class="card"><div class="pic" style="background:#FFF0C9">🍱</div><b>Poke bowl with rice</b><span>1 regular bowl, 1 large bowl</span></div>
+            <div class="card"><div class="pic" style="background:var(--taro)">🐙</div><b>Tako poke</b><span><span class="tag" style="background:#FFE0D6;color:#A3301B;margin:0">Hawaii</span> · ½ cup</span></div>
+            <div class="card"><div class="pic" style="background:var(--sky)">🦐</div><b>Shrimp poke, spicy</b><span>½ cup, 1 cup</span></div>
+            <div class="card"><div class="pic" style="background:#FFE3C4">🥑</div><b>Salmon poke, avocado</b><span>½ cup, 1 cup</span></div>
+          </div>
+        </main>
+        <aside class="right">
+          <div style="display:flex;gap:14px;align-items:center"><div class="plate" style="width:96px;height:96px;box-shadow:0 0 0 6px #fff"><span style="font-size:15px"><div>1,486<small>kcal</small></div></span></div><div><h3 style="font-size:22px">Today’s tray</h3><div class="sub">7 foods · 3 meals</div></div></div>
+          <div class="sub" style="font-weight:700;margin-top:6px">🍳 Breakfast</div>
+          <div class="trayitem"><span class="e">🥛</span><div>Skim milk<small>2 × 1 cup</small></div>167</div>
+          <div class="trayitem"><span class="e">🍳</span><div>Fried egg<small>1 large</small></div>90</div>
+          <div class="sub" style="font-weight:700">🍙 Lunch</div>
+          <div class="trayitem"><span class="e">🍙</span><div>Spam musubi<small>1 piece</small></div>364</div>
+          <div class="trayitem"><span class="e">🥬</span><div>Kimchi<small>¼ cup</small></div>6</div>
+          <div class="sub" style="font-weight:700">🍲 Dinner</div>
+          <div class="trayitem" style="background:transparent;border:2px dashed #E3C9A8;justify-content:center;color:var(--ink2)">Pick a dish to add it here</div>
+          <button class="cta" style="margin-top:auto">See how today went 📊</button>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const FOODS=[
+ ['🍗','Chicken thigh, roasted','3 oz · 1 thigh · 1 cup diced','#FFE3C4',''],
+ ['🍲','Chicken adobo','1 cup · 1 piece','#FFE0D6','Filipino'],
+ ['🥗','Chicken kelaguen','½ cup','#DCEFD6','Guam'],
+ ['🍜','Chicken long rice','1 cup · 1 bowl','#FFF0C9','Hawaii'],
+ ['🍛','Chicken katsu with rice','1 plate lunch','#FFE7A3','Hawaii'],
+ ['🍢','Chicken teriyaki','3 oz · 1 skewer','#F7DDC8',''],
+ ['🍚','White rice, short-grain','1 scoop · 1 cup','#FFF0C9',''],
+ ['🍙','Spam musubi','1 piece','#FFE0D6','Hawaii'],
+ ['🟣','Poi','½ cup · 1 cup','#E9DDF7','Hawaii'],
+ ['🥭','Mango, raw','1 cup sliced · 1 whole','#FFE3C4',''],
+ ['🍌','Banana','1 small · 1 medium','#FFF0C9',''],
+ ['🥬','Kimchi, napa cabbage','¼ cup · ½ cup','#DCEFD6','Korean'],
+ ['🍕','Pizza, cheese','1 slice','#FFE0D6',''],
+];
+const TAGC={Hawaii:['#FFE0D6','#A3301B'],Filipino:['#FFF0C9','#8A5A00'],Guam:['#D7F0F2','#0B5C66'],Korean:['#E9DDF7','#4B2F80']};
+const res=document.getElementById('results'),q=document.getElementById('q');
+function draw(){const s=q.value.trim().toLowerCase();const hits=s?FOODS.filter(f=>s.split(/\s+/).every(t=>f[1].toLowerCase().includes(t))):FOODS.slice(0,5);
+ res.innerHTML=`<p class="hint">${s?hits.length+' foods with “'+s.replace(/</g,'&lt;')+'”':'Your usuals'}</p>`+(hits.length?hits.map(f=>`<div class="result"><div class="pic" style="background:${f[3]}">${f[0]}</div><div class="t"><b>${f[1]}${f[4]?`<span class="tag" style="background:${TAGC[f[4]][0]};color:${TAGC[f[4]][1]}">${f[4]}</span>`:''}</b><span>${f[2]}</span></div><div class="plus">+</div></div>`).join(''):`<div class="result" style="justify-content:center;padding:24px;color:var(--ink2)">🤔 No match. Try “rice” or “poi”</div>`);}
+q.addEventListener('input',draw);draw();
+let n=2,g=93;const nE=document.getElementById('n'),kE=document.getElementById('kc');
+const upd=()=>{nE.textContent=n;kE.textContent=Math.round(1.3*g*n)+' kcal';};
+document.getElementById('plus').onclick=()=>{n=Math.min(9,n+1);upd();};
+document.getElementById('minus').onclick=()=>{n=Math.max(1,n-1);upd();};
+document.querySelectorAll('#sizes .size').forEach(el=>el.onclick=()=>{document.querySelectorAll('#sizes .size').forEach(x=>x.classList.remove('on'));el.classList.add('on');g=+el.dataset.g;upd();});
+upd();
+</script>
+</body>
+</html>
