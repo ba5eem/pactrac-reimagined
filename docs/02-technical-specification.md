@@ -70,7 +70,7 @@ IDs: `FR-<area>-<n>`. "Parity" = must match the legacy behavior; "Fix" = intenti
 - FR-DA-1 Nutrient intake = Σ (nutrient_per_100g × portion_grams × quantity / 100). Rounding is display-only, per the legacy display (1 decimal for vitamins/minerals, integers for energy and macros). Stored unrounded.
 - FR-DA-2 Food group (MyPyramid) equivalents = Σ per-food equivalents × grams/100. Foods missing equivalents are flagged in the analysis UI ("n foods lack food-group data") (**Fix D5** visibility).
 - FR-DA-3 Energy requirement (EER): IOM 2002 equations with PA = sedentary by default. If a condensed/standard activity day exists, the PA level may be derived (MyPyramid Tracker behavior; v1.1). **Open item U-1**: calibrate against legacy (2068 F / 2429 M for the reference profiles) and document the constant or adopt the IOM value with a changelog note.
-- FR-DA-4 Pattern selection: the EER rounded to the nearest 200 kcal within 1000–3200 gives the food-group targets (MyPyramid table seeded as reference data).
+- FR-DA-4 Pattern selection: the EER rounded to the **nearest** 200 kcal (verified: 1757→1800, 2685→2600) within 1000–3200 gives the food-group targets (MyPyramid table seeded as reference data).
 - FR-DA-5 DRIs by age band and sex (IOM tables) seeded as reference data. Total fat range = 20–35% and saturated fat < 10% of **the day's actual energy intake** (parity, [D]).
 - FR-DA-6 Screens: (a) Dietary Guidelines summary (food groups + fat%, sat fat%, cholesterol, sodium; "maintain" vs "healthy weight" option, where the healthy-weight option uses the EER at the BMI-25 weight when BMI ≥ 25 [I, to verify]); (b) Nutrient intakes with per-nutrient education pages; (c) Food groups with % of target; (d) Supplements information page.
 - FR-DA-7 History (one-year trends of energy, nutrients and PA). Advertised but disabled in legacy; delivered in Phase 4.
@@ -82,7 +82,7 @@ IDs: `FR-<area>-<n>`. "Parity" = must match the legacy behavior; "Fix" = intenti
 - FR-PA-3 Each activity has a start and end time. **Fix D1**: if end ≤ start the span crosses midnight (duration = end − start + 1440). Durations ≤ 0 or > 1440 are rejected. Overlapping spans produce a warning in condensed mode and an error in standard mode.
 - FR-PA-4 Total Minutes view with the legacy message when < 1440.
 - FR-PA-5 Intensity: sleep < 1.0; sedentary 1.0–1.5; light (1.5, 3); moderate [3, 6]; vigorous > 6 (parity, [V]).
-- FR-PA-6 Calories: moderate/vigorous only; `(MET − 1) × min × kcalPerMetMin(weight)`. Light/sedentary show "minimal" and sleep shows "accounted for" (parity). **Open item U-2**: confirm the weight dependence (current fit 0.02245 × kg).
+- FR-PA-6 Calories: moderate/vigorous only; `floor((MET − 1) × min × 0.02245 × weight_kg)` (verified at 5 weights). Light/sedentary show "minimal" and sleep shows "accounted for" (parity). **Open item U-2**: confirm the weight dependence (current fit 0.02245 × kg).
 - FR-PA-7 Score: `eq = mod + 1.5 × vig`, `score = eq > 0 ? min(100, round(4 + 1.6·eq)) : 0` (parity, [D]); bands Good > 80, Needs Improvement 51–80, Poor < 51. **Open item U-3**: child formula. The algorithm is versioned so that a "guideline-correct" variant can be enabled per study.
 - FR-PA-8 Results table + summary + educational messages (score band pages and leisure-kcal bands).
 - FR-PA-9 Frequently Performed Activities list.
@@ -138,10 +138,10 @@ Golden fixtures are taken from the live observations in the findings (e.g. femal
 
 | ID | Question | Plan |
 |---|---|---|
-| U-1 | EER constant offset (+23 F, +14 M vs IOM PA=1.0) | 3 more Check It Out calibration sessions varying weight, height and age separately; or obtain the MyPyramid Tracker source/spec. |
-| U-2 | kcal/MET-min weight dependence | Repeat one activity at 2 other weights. |
-| U-3 | Child PA score and child DRIs/patterns | Check It Out with age 10 and 15. |
-| U-4 | Healthy-weight energy option behavior | Calibrate with BMI 30 profile. |
+| U-1 | EER (mostly resolved, findings §9a): IOM 2002 with PA=1.0; overweight TEE equations when BMI ≥ 25; adults within ±25 kcal. Still open: boy aged 10 (site 1587 vs IOM 1374) | Nutrition SME review of the child equation; obtain the MyPyramid Tracker spec if possible. |
+| U-2 | **Resolved**: `kcal = floor((MET−1) × min × 0.02245 × kg)`, verified at 5 weights. | — |
+| U-3 | Child DRIs and patterns **resolved** (IOM life-stage tables; nearest-200 pattern). Child PA score: only one point known (30 equivalent minutes → 80; vigorous ×1.5) | 2 more child runs (15 and 60 min) to fit the curve. |
+| U-4 | Resolved enough to build: changes only when BMI ≥ 25; consistent with the EER at the BMI-25 weight (inferred). | Confirm with one more BMI ≥ 30 profile at a different height. |
 | U-5 | Excel export actual bytes / formats, `*p` column semantics | Ask the UHCC NSSR owners for a sample export of a test study. |
 | U-6 | Food composition data licensing (UHCC FCD, Pacific foods) | Legal: obtain a data-use agreement. **Blocking for production food data**; development can use USDA FoodData Central (SR Legacy/FNDDS) + MPED/FPED as a stand-in. |
 | U-7 | Compendium version and MET values for child activities | Use the Compendium 2011/2024 and the Youth Compendium, mapping to legacy codes. |

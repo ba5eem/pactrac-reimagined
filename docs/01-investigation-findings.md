@@ -346,6 +346,36 @@ The manual itself labels many columns "Field of unknown value", and the Excel ou
 
 While probing validation on **Add Participant (M6)** with the synthetic values Study `SYNTHSTUDY01`, Participant `900001`, Password `synth1`, the server did not reject the unknown study. It advanced to step 2 (`Module=7`). A later **Login.aspx** submission with the same synthetic credentials went to the Participant Profile (`Module=2`). The most likely explanation [I] is that step 1 **created a participant row** for a non-existent study, with no license check, and the login then used it. A login that accepts any credentials is the less likely alternative, and it was deliberately **not** tested further, to stay inside the authentication boundary. Step 2 was never saved and no diet or activity data was entered under that ID. The site owner may want to delete `SYNTHSTUDY01/900001` and add server-side study validation. The rebuild must enforce referential integrity (participant → existing, licensed study).
 
+## 9a. Second pass (2026-12-13): REA MCP capture and calibration runs
+
+**REA MCP evidence** (REA 7.1.0; Chromium 158 attached over CDP, because REA's own launch is refused when running as root without a sandbox):
+
+- `capture_browser_scenario`, Evidence `ev_8fd7469f4699123c1eee2e4faaa36faca82673130cc505098e00845f8359899b` (summary `ev_7d2eb5ee…`): the Check It Out profile was filled with gender left unselected and then submitted. All 8 steps completed. 11 network transactions, all on the same origin and all 2xx: 2 documents, 5 scripts, 2 stylesheets, 2 images. **No POST was issued**, which confirms that the required-field check is client-side only [V].
+- `inspect_web_page` on `Default.aspx?Module=10`, Evidence `ev_dd3ffa752ace5b7c976e564118074c063b871af7fca89192d561cc5681d88bbc`: 220 DOM nodes, 9 scripts, 5 resources, **0 localStorage/sessionStorage keys**, 0 workers, 0 WebSockets, 0 console events. All state is server-side session [V].
+
+**Calibration runs** (Playwright, synthetic Check It Out profiles, 1 cup whole milk as the only food). Each row is [V].
+
+| Profile | EER shown | Pattern (grain/veg/fruit/milk/meat) | Healthy-weight option |
+|---|---|---|---|
+| M 35, 5'8", 160 lb | 2429 | 8 / 3 / 2 / 3 / 6.5 | same |
+| M 35, 5'8", 200 lb (BMI 30.4) | 2685 | 9 / 3.5 / 2 / 3 / 6.5 | **8 / 3 / 2 / 3 / 6.5** |
+| M 35, 6'0", 160 lb | 2480 | 8 / 3 / 2 / 3 / 6.5 | same |
+| M 55, 5'8", 160 lb | 2235 | 7 / 3 / 2 / 3 / 6 | same |
+| F 35, 5'8", 160 lb | 2068 | 6 / 2.5 / 2 / 3 / 5.5 | same |
+| F 25, 5'4", 180 lb (BMI 30.9) | 2172 | 7 / 3 / 2 / 3 / 6 | n/a |
+| F 15, 5'4", 120 lb | 1757 | 6 / 2.5 / 1.5 / 3 / 5 | n/a |
+| M 10, 4'6", 70 lb | 1587 | 5 / 2 / 1.5 / 3 / 5 | n/a |
+
+Conclusions:
+
+- **EER (U-1, mostly resolved) [D]:** IOM 2002 equations with PA coefficient 1.0. The normal-weight equations are used when BMI < 25 (site within +10 to +23 kcal); the **overweight/obese TEE equations** are used when BMI ≥ 25 (site within −9 to −14 kcal). For the teen girl the site is within −4 kcal of the IOM 14–18 equation (+25 growth). Partial sensitivities from the male runs: −9.7 kcal per year of age and +14.1 kcal per kg. The **10-year-old boy is unexplained**: the site shows 1587, the IOM sedentary equation gives about 1374, and the low-active one about 1619 [U]. The rebuild uses the IOM equations and a golden tolerance of ±25 kcal for adults; the child equation needs SME review.
+- **Pattern selection [D]:** the EER is rounded to the **nearest** 200 kcal (1757 → 1800, 2172 → 2200, 2685 → 2600). The tables match the MyPyramid patterns. Children aged 9 and over get 3 cups of milk.
+- **Healthy-weight option (U-4) [D/I]:** it only changes the result when BMI ≥ 25. For the 200 lb male the 2600 pattern became the 2400 pattern. That is consistent with the EER recomputed at the weight for BMI 25 (≈ 2447–2473 kcal → 2400).
+- **DRIs [V]:** values match the IOM tables by life stage: 9–13 boys (protein 34 g, Ca 1300, P 1250, Fe 8, fiber 31, Na 1500–2200); 14–18 girls (Fe 15, vitamin C 65, Mg 360, fiber 26); 19–30 women (Mg 310); 51–70 men (fiber 30, B6 1.7, Ca 1200, Na 1300–2300, linoleic 14).
+- **Activity kcal (U-2, resolved) [D]:** `kcal = floor((MET − 1) × minutes × 0.02245 × weight_kg)`. Confirmed at 31.8, 54.4, 72.6, 81.6 and 90.7 kg (e.g. 120 lb, 10 MET, 20 min → 220; 200 lb, 3.8 MET, 60 min → 342).
+- **Adult PA score [D]:** a 6th point (F 25, 45 min moderate → 76) matches `4 + 1.6 × eq` exactly.
+- **Child PA score (U-3, partial) [V]:** age 10 with 30 min moderate → **80 "Good"**; age 15 with 20 min vigorous → **80 "Good"**. Vigorous minutes therefore also count 1.5× for children, and 30 equivalent minutes score 80 (adults score 52). Only one point is known, so the child curve is not determined [U].
+
 ## 10. Coverage status
 
 | Question | Status |
