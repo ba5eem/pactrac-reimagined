@@ -438,9 +438,7 @@ function setActive(i) {
     else el.removeAttribute('aria-current');
   });
   moveHighlight();
-  const url = new URL(location);
-  url.searchParams.set('v', i + 1);
-  history.replaceState(null, '', url);
+  try { const url = new URL(location); url.searchParams.set('v', i + 1); history.replaceState(null, '', url); } catch (_) { /* sandboxed viewers block history */ }
   mount(i);
 }
 
@@ -458,7 +456,7 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'r' || e.key === 'R') mount(current);
 });
 
-const requested = parseInt(new URLSearchParams(location.search).get('v'), 10);
+let requested = NaN; try { requested = parseInt(new URLSearchParams(location.search).get('v'), 10); } catch (_) {}
 setActive(requested >= 1 && requested <= variants.length ? requested - 1 : 0);
 // Enable the slide only after first paint, so load doesn't animate.
 requestAnimationFrame(() => requestAnimationFrame(() => picker.setAttribute('data-ready', '')));
